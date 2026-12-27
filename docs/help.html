@@ -1,0 +1,2667 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WinLabs guide - WinLabs</title>
+<style>
+:root { color-scheme: light dark; --bg:#ffffff; --fg:#1b2a30; --muted:#5a6f77; --line:#d5e1e5; --accent:#0b8a96; --panel:#f3f8f9; --code:#eef4f6; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#05121a; --fg:#d6edf0; --muted:#7497a1; --line:#143440; --accent:#37c8d2; --panel:#0a1c27; --code:#0d2431; }
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif; }
+main { max-width: 900px; margin: 0 auto; padding: 32px 24px 80px; }
+h1 { font-size: 2rem; margin: 0 0 .6em; }
+h2 { font-size: 1.4rem; margin: 2.2em 0 .6em; padding-bottom: .25em; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.15rem; margin: 1.8em 0 .5em; color: var(--accent); }
+a { color: var(--accent); }
+p, li { max-width: 78ch; }
+img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; margin: .6em 0; }
+code { font-family: "Cascadia Mono", Consolas, monospace; font-size: .92em; background: var(--code); padding: .1em .35em; border-radius: 4px; }
+pre { background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; line-height: 1.45; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: .95rem; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 7px 11px; text-align: left; vertical-align: top; }
+th { background: var(--panel); }
+p.home { margin: 0 0 1.4em; font-size: .95rem; }
+blockquote { margin: 1.2em 0; padding: .6em 1em; background: var(--panel); border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; }
+blockquote p { margin: .4em 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }:root { --k-variable:#0b8a96; --k-function:#7c4dcc; --k-table:#a86a00; --k-callback:#2f6fd1; --k-condition:#2f6fd1; --k-action:#c2410c; }
+@media (prefers-color-scheme: dark) { :root { --k-variable:#37c8d2; --k-function:#b59cf5; --k-table:#e0a640; --k-callback:#7aa7f0; --k-condition:#7aa7f0; --k-action:#f08a5d; } }
+.ref { display: grid; grid-template-columns: 272px minmax(0, 1fr); }
+.ref main { max-width: 880px; margin: 0; padding: 32px 44px 120px; }
+.side { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--panel); border-right: 1px solid var(--line); padding: 22px 14px 48px; font-size: .9rem; }
+.side-title { display: block; margin: 0 0 12px 8px; color: var(--fg); font-weight: 600; font-size: 1.05rem; text-decoration: none; }
+.side input { width: 100%; margin: 0 0 10px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); font: inherit; }
+.side input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.side ul { list-style: none; margin: 0; padding: 0; }
+.side li { max-width: none; }
+.side a { display: block; padding: 3px 8px; border-radius: 5px; color: var(--muted); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.side a:hover { color: var(--fg); background: var(--code); }
+.side a.on { color: var(--accent); background: var(--code); }
+.side li.part { margin: 22px 8px 6px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: .7rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+.side li.part:first-child { margin-top: 4px; padding-top: 0; border-top: 0; }
+.side li.group { margin: 1px 0; }
+.side .g { display: flex; align-items: center; }
+.side .g a { flex: 1; min-width: 0; padding-left: 4px; color: var(--fg); font-weight: 600; }
+.side li.leaf .g a { padding-left: 26px; }
+.side .g .n { margin: 0 6px 0 4px; color: var(--muted); font-size: .75rem; }
+.side .tw { flex: none; width: 22px; height: 24px; padding: 0; border: 0; border-radius: 5px; background: none; color: var(--muted); cursor: pointer; }
+.side .tw::before { content: ""; display: inline-block; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform .12s; }
+.side .tw[aria-expanded="false"]::before { transform: rotate(-45deg); }
+.side .tw:hover { color: var(--fg); background: var(--code); }
+.side li.group > ul { margin: 2px 0 8px 18px; padding-left: 6px; border-left: 1px solid var(--line); }
+.side li.group > ul[hidden] { display: none; }
+.side li.entry a { font-family: "Cascadia Mono", Consolas, monospace; font-size: .84rem; }
+.side li.entry.text a { font-family: inherit; font-size: inherit; }
+.side li.entry i { display: inline-block; width: 7px; height: 7px; margin-right: 9px; border-radius: 50%; vertical-align: 1px; background: var(--k); }
+.side .none { padding: 3px 8px; color: var(--muted); }
+.k-variable { --k: var(--k-variable); } .k-function { --k: var(--k-function); } .k-table { --k: var(--k-table); } .k-callback { --k: var(--k-callback); } .k-condition { --k: var(--k-condition); } .k-action { --k: var(--k-action); }
+h2, h3 { scroll-margin-top: 18px; }
+h3.entry { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 2.2em 0 .3em; padding-top: 1.1em; border-top: 1px solid var(--line); color: var(--fg); font-size: 1.25rem; }
+h2 + h3.entry { margin-top: 1.2em; padding-top: 0; border-top: 0; }
+h3.entry code { padding: 0; background: none; font-size: 1em; font-weight: 600; }
+h3.entry .name { font-weight: 600; }
+.kind { padding: 3px 8px; border: 1px solid var(--k); border-radius: 999px; color: var(--k); font: 600 .68rem/1.2 "Segoe UI", system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+p.meta { margin: 0 0 .9em; color: var(--muted); font-size: .9rem; }
+p.meta code { font-size: .88em; }
+@media (max-width: 900px) {
+  .ref { display: block; }
+  .side { position: static; height: auto; max-height: 45vh; border-right: 0; border-bottom: 1px solid var(--line); }
+  .ref main { padding: 24px 20px 80px; }
+}</style>
+</head>
+<body>
+<div class="ref">
+<nav class="side" aria-label="Contents">
+<a class="side-title" href="#">WinLabs guide</a>
+<input type="search" id="filter" placeholder="Filter (press /)" aria-label="Filter the contents" autocomplete="off">
+<ul class="nav">
+<li class="part">Using WinLabs</li>
+<li class="group"><div class="g"><button class="tw" type="button" aria-expanded="true" aria-label="Show or hide The window"></button><a href="#the-window">The window</a><span class="n">6</span></div>
+<ul>
+<li><a href="#the-side-bar">The side bar</a></li>
+<li><a href="#the-status-line">The status line</a></li>
+<li><a href="#the-run-buttons">The run buttons</a></li>
+<li><a href="#starting-a-run">Starting a run</a></li>
+<li><a href="#the-headline-numbers">The headline numbers</a></li>
+<li><a href="#pop-out-and-help">Pop out and Help</a></li>
+</ul></li>
+<li class="group leaf"><div class="g"><a href="#a-first-run">A first run</a></div></li>
+<li class="group"><div class="g"><button class="tw" type="button" aria-expanded="true" aria-label="Show or hide The Casino page"></button><a href="#the-casino-page">The Casino page</a><span class="n">4</span></div>
+<ul>
+<li><a href="#casino-and-coin">Casino and coin</a></li>
+<li><a href="#api-key-and-site-address">API key and site address</a></li>
+<li><a href="#bet-with-duckdice">Bet with (DuckDice)</a></li>
+<li><a href="#changing-coin-during-a-run">Changing coin during a run</a></li>
+</ul></li>
+<li class="group"><div class="g"><button class="tw" type="button" aria-expanded="true" aria-label="Show or hide The Strategy page"></button><a href="#the-strategy-page">The Strategy page</a><span class="n">2</span></div>
+<ul>
+<li><a href="#the-builder-tab">The Builder tab</a></li>
+<li><a href="#the-programmer-tab">The Programmer tab</a></li>
+</ul></li>
+<li class="group"><div class="g"><button class="tw" type="button" aria-expanded="true" aria-label="Show or hide The Simulate window"></button><a href="#the-simulate-window">The Simulate window</a><span class="n">4</span></div>
+<ul>
+<li><a href="#simulation-settings">Simulation settings</a></li>
+<li><a href="#reading-the-simulation">Reading the simulation</a></li>
+<li><a href="#many-runs">Many runs</a></li>
+<li><a href="#the-seeds-of-a-simulation">The seeds of a simulation</a></li>
+</ul></li>
+<li class="group leaf"><div class="g"><a href="#the-limits-page">The Limits page</a></div></li>
+<li class="group"><div class="g"><button class="tw" type="button" aria-expanded="true" aria-label="Show or hide The Session page"></button><a href="#the-session-page">The Session page</a><span class="n">5</span></div>
+<ul>
+<li><a href="#the-overview-tab">The Overview tab</a></li>
+<li><a href="#the-session-charts">The session charts</a></li>
+<li><a href="#the-bet-list">The bet list</a></li>
+<li><a href="#the-dashboard-tab">The Dashboard tab</a></li>
+<li><a href="#the-stats-tab">The Stats tab</a></li>
+</ul></li>
+<li class="group"><div class="g"><button class="tw" type="button" aria-expanded="true" aria-label="Show or hide The Chances tab"></button><a href="#the-chances-tab">The Chances tab</a><span class="n">3</span></div>
+<ul>
+<li><a href="#the-chance-list">The chance list</a></li>
+<li><a href="#reading-the-ladder">Reading the ladder</a></li>
+<li><a href="#the-bets-of-one-chance">The bets of one chance</a></li>
+</ul></li>
+<li class="group leaf"><div class="g"><a href="#the-console-tab">The Console tab</a></div></li>
+<li class="group"><div class="g"><button class="tw" type="button" aria-expanded="true" aria-label="Show or hide The Settings page"></button><a href="#the-settings-page">The Settings page</a><span class="n">7</span></div>
+<ul>
+<li><a href="#appearance-charts-and-sounds">Appearance, charts and sounds</a></li>
+<li><a href="#pages">Pages</a></li>
+<li><a href="#your-data">Your data</a></li>
+<li><a href="#bet-database">Bet database</a></li>
+<li><a href="#remote-control">Remote control</a></li>
+<li><a href="#updates">Updates</a></li>
+<li><a href="#reset-to-defaults">Reset to defaults</a></li>
+</ul></li>
+<li class="group leaf"><div class="g"><a href="#the-updates-page">The Updates page</a></div></li>
+<li class="group leaf"><div class="g"><a href="#keyboard-and-mouse">Keyboard and mouse</a></div></li>
+<li class="group leaf"><div class="g"><a href="#where-your-data-is-kept">Where your data is kept</a></div></li>
+<li class="part">Lua scripts</li>
+<li class="group"><div class="g"><button class="tw" type="button" aria-expanded="true" aria-label="Show or hide Getting started"></button><a href="#getting-started">Getting started</a><span class="n">2</span></div>
+<ul>
+<li><a href="#a-first-script">A first script</a></li>
+<li><a href="#how-a-script-runs">How a script runs</a></li>
+</ul></li>
+<li class="group"><div class="g"><button class="tw" type="button" aria-expanded="true" aria-label="Show or hide Bet settings"></button><a href="#bet-settings">Bet settings</a><span class="n">5</span></div>
+<ul>
+<li class="entry k-variable"><a href="#nextbet"><i></i>nextbet</a></li>
+<li class="entry k-variable"><a href="#chance"><i></i>chance</a></li>
+<li class="entry k-variable"><a href="#bethigh"><i></i>bethigh</a></li>
+<li class="entry k-variable"><a href="#game"><i></i>game</a></li>
+<li class="entry k-variable"><a href="#currency"><i></i>currency</a></li>
+</ul></li>
+<li class="group"><div class="g"><button class="tw" type="button" aria-expanded="true" aria-label="Show or hide Session values"></button><a href="#session-values">Session values</a><span class="n">11</span></div>
+<ul>
+<li class="entry k-variable"><a href="#balance"><i></i>balance</a></li>
+<li class="entry k-variable"><a href="#win"><i></i>win</a></li>
+<li class="entry k-variable"><a href="#profit"><i></i>profit</a></li>
+<li class="entry k-variable"><a href="#partialprofit"><i></i>partialprofit</a></li>
+<li class="entry k-variable"><a href="#previousbet"><i></i>previousbet</a></li>
+<li class="entry k-variable"><a href="#wagered"><i></i>wagered</a></li>
+<li class="entry k-variable"><a href="#bets"><i></i>bets</a></li>
+<li class="entry k-variable"><a href="#wins"><i></i>wins</a></li>
+<li class="entry k-variable"><a href="#losses"><i></i>losses</a></li>
+<li class="entry k-variable"><a href="#winstreak"><i></i>winstreak</a></li>
+<li class="entry k-variable"><a href="#losestreak"><i></i>losestreak</a></li>
+</ul></li>
+<li class="group"><div class="g"><button class="tw" type="button" aria-expanded="true" aria-label="Show or hide Tables"></button><a href="#tables">Tables</a><span class="n">2</span></div>
+<ul>
+<li class="entry k-table"><a href="#lastbet"><i></i>lastBet</a></li>
+<li class="entry k-table"><a href="#site"><i></i>site</a></li>
+</ul></li>
+<li class="group"><div class="g"><button class="tw" type="button" aria-expanded="true" aria-label="Show or hide Callback"></button><a href="#callback">Callback</a><span class="n">1</span></div>
+<ul>
+<li class="entry k-callback"><a href="#dobet"><i></i>dobet</a></li>
+</ul></li>
+<li class="group"><div class="g"><button class="tw" type="button" aria-expanded="true" aria-label="Show or hide Functions"></button><a href="#functions">Functions</a><span class="n">9</span></div>
+<ul>
+<li class="entry k-function"><a href="#log"><i></i>log</a></li>
+<li class="entry k-function"><a href="#print"><i></i>print</a></li>
+<li class="entry k-function"><a href="#stop"><i></i>stop</a></li>
+<li class="entry k-function"><a href="#resetpartialprofit"><i></i>resetpartialprofit</a></li>
+<li class="entry k-function"><a href="#resetseed"><i></i>resetseed</a></li>
+<li class="entry k-function"><a href="#ching"><i></i>ching</a></li>
+<li class="entry k-function"><a href="#alarm"><i></i>alarm</a></li>
+<li class="entry k-function"><a href="#rangechance"><i></i>rangechance</a></li>
+<li class="entry k-function"><a href="#setrange"><i></i>setrange</a></li>
+</ul></li>
+<li class="group"><div class="g"><button class="tw" type="button" aria-expanded="true" aria-label="Show or hide Range Dice"></button><a href="#range-dice">Range Dice</a><span class="n">4</span></div>
+<ul>
+<li class="entry k-variable"><a href="#rangelow"><i></i>rangelow</a></li>
+<li class="entry k-variable"><a href="#rangehigh"><i></i>rangehigh</a></li>
+<li class="entry k-variable"><a href="#rangein"><i></i>rangein</a></li>
+<li><a href="#range-rules">Range rules</a></li>
+</ul></li>
+<li class="group"><div class="g"><button class="tw" type="button" aria-expanded="true" aria-label="Show or hide Limbo"></button><a href="#limbo">Limbo</a><span class="n">3</span></div>
+<ul>
+<li><a href="#target-and-win-chance">Target and win chance</a></li>
+<li><a href="#limbo-in-a-script">Limbo in a script</a></li>
+<li><a href="#limbo-on-the-other-pages">Limbo on the other pages</a></li>
+</ul></li>
+<li class="group"><div class="g"><button class="tw" type="button" aria-expanded="true" aria-label="Show or hide Running scripts"></button><a href="#running-scripts">Running scripts</a><span class="n">4</span></div>
+<ul>
+<li><a href="#switching-coin">Switching coin</a></li>
+<li><a href="#the-console">The console</a></li>
+<li><a href="#when-a-run-stops">When a run stops</a></li>
+<li><a href="#the-sandbox">The sandbox</a></li>
+</ul></li>
+<li class="group"><div class="g"><button class="tw" type="button" aria-expanded="true" aria-label="Show or hide Tools"></button><a href="#tools">Tools</a><span class="n">3</span></div>
+<ul>
+<li><a href="#the-editor">The editor</a></li>
+<li><a href="#offline-harness">Offline harness</a></li>
+<li><a href="#sample-scripts">Sample scripts</a></li>
+</ul></li>
+<li class="part">Strategy builder (no code)</li>
+<li class="group"><div class="g"><button class="tw" type="button" aria-expanded="true" aria-label="Show or hide Strategy builder"></button><a href="#strategy-builder">Strategy builder</a><span class="n">2</span></div>
+<ul>
+<li><a href="#quick-start">Quick start</a></li>
+<li><a href="#samples">Samples</a></li>
+</ul></li>
+<li class="group leaf"><div class="g"><a href="#the-parts-of-a-rule">The parts of a rule</a></div></li>
+<li class="group leaf"><div class="g"><a href="#the-rules-as-a-diagram">The rules as a diagram</a></div></li>
+<li class="group leaf"><div class="g"><a href="#how-the-rules-run">How the rules run</a></div></li>
+<li class="group"><div class="g"><button class="tw" type="button" aria-expanded="true" aria-label="Show or hide Conditions: the IF part"></button><a href="#conditions-the-if-part">Conditions: the IF part</a><span class="n">21</span></div>
+<ul>
+<li class="entry k-condition text"><a href="#every"><i></i>Every</a></li>
+<li class="entry k-condition text"><a href="#first-streak-of"><i></i>First streak of</a></li>
+<li class="entry k-condition text"><a href="#every-any-result"><i></i>Every (any result)</a></li>
+<li class="entry k-condition text"><a href="#total"><i></i>Total</a></li>
+<li class="entry k-condition text"><a href="#profit-1"><i></i>Profit</a></li>
+<li class="entry k-condition text"><a href="#partial-profit"><i></i>Partial profit</a></li>
+<li class="entry k-condition text"><a href="#loss"><i></i>Loss</a></li>
+<li class="entry k-condition text"><a href="#balance-1"><i></i>Balance</a></li>
+<li class="entry k-condition text"><a href="#bet-amount"><i></i>Bet amount</a></li>
+<li class="entry k-condition text"><a href="#win-chance"><i></i>Win chance</a></li>
+<li class="entry k-condition text"><a href="#rolled-number"><i></i>Rolled number</a></li>
+<li class="entry k-condition text"><a href="#variable"><i></i>Variable</a></li>
+<li class="entry k-condition text"><a href="#chance-rolls-since-win"><i></i>Chance: rolls since win</a></li>
+<li class="entry k-condition text"><a href="#chance-worst-streak"><i></i>Chance: worst streak</a></li>
+<li class="entry k-condition text"><a href="#chance-luck"><i></i>Chance: luck %</a></li>
+<li class="entry k-condition text"><a href="#currency-1"><i></i>Currency</a></li>
+<li class="entry k-condition text"><a href="#streak"><i></i>Streak</a></li>
+<li class="entry k-condition text"><a href="#last-roll-between"><i></i>Last roll between</a></li>
+<li class="entry k-condition text"><a href="#left-edge-right-edge"><i></i>Left edge / Right edge</a></li>
+<li class="entry k-condition text"><a href="#range-width"><i></i>Range width</a></li>
+<li class="entry k-condition text"><a href="#game-1"><i></i>Game</a></li>
+</ul></li>
+<li class="group"><div class="g"><button class="tw" type="button" aria-expanded="true" aria-label="Show or hide Actions: the THEN part"></button><a href="#actions-the-then-part">Actions: the THEN part</a><span class="n">23</span></div>
+<ul>
+<li class="entry k-action text"><a href="#set-win-chance"><i></i>Set win chance</a></li>
+<li class="entry k-action text"><a href="#increase-win-chance"><i></i>Increase win chance</a></li>
+<li class="entry k-action text"><a href="#decrease-win-chance"><i></i>Decrease win chance</a></li>
+<li class="entry k-action text"><a href="#increase-bet-amount"><i></i>Increase bet amount</a></li>
+<li class="entry k-action text"><a href="#decrease-bet-amount"><i></i>Decrease bet amount</a></li>
+<li class="entry k-action text"><a href="#set-bet-amount"><i></i>Set bet amount</a></li>
+<li class="entry k-action text"><a href="#reset-bet-amount"><i></i>Reset bet amount</a></li>
+<li class="entry k-action text"><a href="#reset-win-chance"><i></i>Reset win chance</a></li>
+<li class="entry k-action text"><a href="#switch-high-low"><i></i>Switch high / low</a></li>
+<li class="entry k-action text"><a href="#bet-high"><i></i>Bet High</a></li>
+<li class="entry k-action text"><a href="#bet-low"><i></i>Bet Low</a></li>
+<li class="entry k-action text"><a href="#set-variable"><i></i>Set variable</a></li>
+<li class="entry k-action text"><a href="#add-to-variable"><i></i>Add to variable</a></li>
+<li class="entry k-action text"><a href="#bet-most-overdue-of"><i></i>Bet most overdue of</a></li>
+<li class="entry k-action text"><a href="#reset-partial-profit"><i></i>Reset partial profit</a></li>
+<li class="entry k-action text"><a href="#set-currency"><i></i>Set currency</a></li>
+<li class="entry k-action text"><a href="#add-to-bet-amount"><i></i>Add to bet amount</a></li>
+<li class="entry k-action text"><a href="#move-left-edge-by-move-right-edge-by"><i></i>Move left edge by / Move right edge by</a></li>
+<li class="entry k-action text"><a href="#set-left-edge-set-right-edge"><i></i>Set left edge / Set right edge</a></li>
+<li class="entry k-action text"><a href="#reset-range"><i></i>Reset range</a></li>
+<li class="entry k-action text"><a href="#centre-range-on-centre-range-on-last-roll"><i></i>Centre range on / Centre range on last roll</a></li>
+<li class="entry k-action text"><a href="#set-game"><i></i>Set game</a></li>
+<li class="entry k-action text"><a href="#stop-the-bot"><i></i>Stop the bot</a></li>
+</ul></li>
+<li class="group leaf"><div class="g"><a href="#several-conditions-and-and-or">Several conditions: AND and OR</a></div></li>
+<li class="group leaf"><div class="g"><a href="#several-actions">Several actions</a></div></li>
+<li class="group leaf"><div class="g"><a href="#variables">Variables</a></div></li>
+<li class="group"><div class="g"><button class="tw" type="button" aria-expanded="true" aria-label="Show or hide Examples"></button><a href="#examples">Examples</a><span class="n">6</span></div>
+<ul>
+<li><a href="#martingale-with-a-loss-cap">1. Martingale with a loss cap</a></li>
+<li><a href="#take-profit-and-stop-loss">2. Take profit and stop loss</a></li>
+<li><a href="#cool-down-with-and-or-and-skip-the-rules-below">3. Cool-down with AND, OR and &quot;skip the rules below&quot;</a></li>
+<li><a href="#your-own-counter-with-a-variable">4. Your own counter with a variable</a></li>
+<li><a href="#using-the-chances-tab-the-most-overdue-chance">5. Using the Chances tab: the most overdue chance</a></li>
+<li><a href="#reach-a-target-then-start-again-partial-profit">6. Reach a target, then start again (partial profit)</a></li>
+</ul></li>
+<li class="group leaf"><div class="g"><a href="#range-dice-in-the-builder">Range Dice in the builder</a></div></li>
+<li class="group"><div class="g"><button class="tw" type="button" aria-expanded="true" aria-label="Show or hide Limbo in the builder"></button><a href="#limbo-in-the-builder">Limbo in the builder</a><span class="n">3</span></div>
+<ul>
+<li><a href="#rules-for-one-game">Rules for one game</a></li>
+<li><a href="#limits-of-a-rule">Limits of a rule</a></li>
+<li><a href="#example-widen-the-range-on-long-losing-streaks">Example: widen the range on long losing streaks</a></li>
+</ul></li>
+<li class="group leaf"><div class="g"><a href="#saving-loading-and-editing-the-lua">Saving, loading and editing the Lua</a></div></li>
+<li class="group leaf"><div class="g"><a href="#limits-and-good-habits">Limits and good habits</a></div></li>
+<li class="group leaf"><div class="g"><a href="#troubleshooting">Troubleshooting</a></div></li>
+</ul>
+<p class="none" hidden>Nothing matches.</p>
+</nav>
+<main>
+<p class="home"><a href="../site/index.html">&larr; WinLabs</a></p>
+<!-- layout: reference -->
+<h1 id="winlabs-guide">WinLabs guide</h1>
+<p>A WinLabs strategy is a small Lua script. It sets the next bet, WinLabs places it, and after every result your script decides
+what to bet next. Write the script yourself on the Strategy page's <strong>Programmer</strong> tab, or make it without code on its <strong>Builder</strong> tab: the
+builder turns rules like &quot;after 2 losses, double the bet&quot; into an ordinary Lua script that you can open and change.</p>
+<p>This guide has three parts: <a href="#the-window">Using WinLabs</a>, a tour of the app page by page; <a href="#getting-started">Lua scripts</a>;
+and the <a href="#strategy-builder">Strategy builder</a>.</p>
+<p>Scripts written for the DiceBot program run unchanged: WinLabs uses the same names (<code>nextbet</code>, <code>chance</code>, <code>bethigh</code>, <code>dobet</code> ...).</p>
+<blockquote>
+<p>Gambling loses money over time: every bet has a house edge, and no strategy removes it. Try every script in the
+simulation first, and set the safety limits before betting real money.</p>
+</blockquote>
+
+<!-- part: Using WinLabs -->
+<h2 id="the-window">The window</h2>
+<p><img src="images/app-session.png" alt="The WinLabs window, on the Session page's Overview tab after a simulated run" /></p>
+<p>The window has four areas: the <strong>side bar</strong> on the left, the <strong>headline numbers</strong> along the top, the page you picked below
+them, and the <strong>status line</strong> with the <strong>run buttons</strong> along the bottom. The numbers, the status line and the run buttons stay in
+view whatever the page, so you can watch a run from anywhere.</p>
+<h3 id="the-side-bar">The side bar</h3>
+<p>The pages, in three groups: <strong>Casino</strong>, <strong>Strategy</strong> and <strong>Limits</strong> under <em>Betting</em>, <strong>Session</strong> under <em>Monitor</em>, and <strong>Settings</strong>
+and <strong>Updates</strong> under <em>App</em>. <strong>Updates</strong> reads <strong>Updates (new)</strong> when a newer version is waiting. The Strategy page's <strong>Builder</strong>
+tab and the Session page's <strong>Stats</strong> and <strong>Chances</strong> tabs can be hidden in <a href="#pages">Settings</a>.</p>
+<p>The button with three lines at the top <strong>minimizes the side bar</strong> to its icons, to give the page more room; press it again to
+bring the full side bar back. Minimized, it shows only the status dot and the run time at the bottom (point at them to read the
+status). WinLabs remembers the choice.</p>
+<p>At the bottom, <strong>System status</strong> shows:</p>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Status</td>
+<td><strong>IDLE</strong>, <strong>RUNNING</strong>, <strong>PAUSING</strong> (the bet in flight is being settled) or <strong>PAUSED</strong>; the dot is grey, blue or orange</td>
+</tr>
+<tr>
+<td>Casino</td>
+<td>the casino picked on the Casino page</td>
+</tr>
+<tr>
+<td>Coin</td>
+<td>the coin being bet. You can change it here even during a run: see <a href="#changing-coin-during-a-run">Changing coin during a run</a></td>
+</tr>
+<tr>
+<td>Bet with</td>
+<td>DuckDice only: <strong>Main</strong>, <strong>Bonus</strong> or <strong>TLE</strong> (see <a href="#bet-with-duckdice">Bet with</a>). Fixed while a run is going</td>
+</tr>
+<tr>
+<td>Run time</td>
+<td>how long the bot has been betting; the clock stops while paused</td>
+</tr>
+<tr>
+<td>Dark mode</td>
+<td>switches between the dark and the light colours; the same setting as <strong>Dark mode</strong> in Settings</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-status-line">The status line</h3>
+<p>The line above the run buttons says what the next bet is and what happened last:</p>
+<ul>
+<li><strong>SIMULATION</strong> or <strong>LIVE</strong>: fake money, or real money on the casino you picked.</li>
+<li><strong>Strategy</strong>: the script a run uses, or the one running. <em>(edited, not saved)</em> after it means the editor holds changes that are
+not saved yet; a run uses them as they are.</li>
+<li>What the run is doing: <em>Running</em>, <em>Pausing after the current bet...</em>, <em>Paused</em>, <em>Stopping on the next win...</em> or <em>Stopping on the
+next loss...</em>. A run that paused by itself also says why and what to do.</li>
+<li>At the right, the last thing worth knowing: why the run ended, or, in red, why it did not start. Point at a line that is cut off
+to read all of it.</li>
+</ul>
+<h3 id="the-run-buttons">The run buttons</h3>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Start betting</strong></td>
+<td>Starts the strategy named in the status line on the selected casino and coin (<strong>F5</strong>). See <a href="#starting-a-run">Starting a run</a> for what it may ask first.</td>
+</tr>
+<tr>
+<td><strong>Pause</strong> / <strong>Continue</strong></td>
+<td><strong>Pause</strong> holds the next bet; a bet already sent is settled first (the status reads <em>Pausing</em> until it is). <strong>Continue</strong> goes on with the same run, script values and totals. <strong>F6</strong> does the same.</td>
+</tr>
+<tr>
+<td><strong>Stop</strong></td>
+<td>Ends the run after the bet in flight (<strong>Shift+F5</strong>).</td>
+</tr>
+<tr>
+<td><strong>Stop on win</strong> / <strong>Stop on loss</strong></td>
+<td>End the run after the next winning or losing bet; a bet already sent counts. The button shows ✓ while armed; press it again to take it back. The last one pressed wins.</td>
+</tr>
+<tr>
+<td><strong>Reset partial</strong></td>
+<td>Sets <a href="#partialprofit"><code>partialprofit</code></a> back to 0. Works during a run.</td>
+</tr>
+<tr>
+<td><strong>Reset stats</strong></td>
+<td>Clears the totals, the bet list, the charts and the run time, after asking. The balance and the bet database are not touched. Only while no run is active.</td>
+</tr>
+<tr>
+<td><strong>Help</strong></td>
+<td>Opens this guide in its own window, at the section for the page you are on (also <strong>F1</strong>).</td>
+</tr>
+</tbody>
+</table>
+<p>In a narrow window the buttons take two lines.</p>
+<p><strong>Totals carry on between runs.</strong> Stop a run and start another, and the balance, profit, bets, charts and run time go on
+from where they were, so several short runs read as one session. Press <strong>Reset stats</strong> to start the counts again.</p>
+<p>A run can also <strong>pause by itself</strong>: when the next bet is larger than the balance, nothing is sent and the run waits. Add
+funds, or lower <code>nextbet</code> in the <a href="#the-console">console</a>, then press <strong>Continue</strong>; the balance is read again from the
+casino first.</p>
+<h3 id="starting-a-run">Starting a run</h3>
+<p><strong>Start betting</strong> checks a few things before the first bet:</p>
+<ul>
+<li><strong>Which strategy.</strong> If the Builder shows rules that are not the active strategy, WinLabs asks: <strong>Save and start</strong> saves them under
+the builder's name and runs them, <strong>Start the active one</strong> runs the script in the status line and leaves the rules in the builder.</li>
+<li><strong>The limits.</strong> A box on the <a href="#the-limits-page">Limits page</a> that is not right keeps the run from starting. The status line says
+which one.</li>
+<li><strong>Real money.</strong> On a live casino it asks before the first bet, with the strategy, its first bet and your limits. It warns you when
+there is no stop-loss. <strong>Cancel</strong> has the focus, so pressing <strong>Enter</strong> by accident does not start the run.</li>
+</ul>
+<p>The first bet is worked out by playing the script once offline. <em>depends on your balance</em> means the script bets a share of a balance
+that WinLabs does not know yet: press <strong>Refresh</strong> on the Casino page to load it.</p>
+<h3 id="the-headline-numbers">The headline numbers</h3>
+<p>Seven cards along the top, refreshed several times a second during a run. Three of them have a chart as their background, faint
+on the left, where the text is, and clearer towards the newest bets on the right:</p>
+<table>
+<thead>
+<tr>
+<th>Card</th>
+<th>Big number</th>
+<th>Under it</th>
+<th>Chart</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Balance</strong></td>
+<td>the balance of the coin being bet</td>
+<td>the coin</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Session profit</strong></td>
+<td>profit since the session began (since the last <strong>Reset stats</strong>)</td>
+<td><em>This session</em></td>
+<td>the session profit over the latest 80 bets: green above zero, red below</td>
+</tr>
+<tr>
+<td><strong>Partial profit</strong></td>
+<td>profit since the partial profit was last reset, by <strong>Reset partial</strong> or by the strategy (<a href="#partialprofit"><code>partialprofit</code></a>)</td>
+<td><em>Since last reset</em></td>
+<td>the partial profit over the latest bets, in the same colours; it drops to zero at every reset</td>
+</tr>
+<tr>
+<td><strong>Wagered</strong></td>
+<td>the total of every bet amount</td>
+<td><em>Bet size trend</em></td>
+<td>the size of the latest 80 bets</td>
+</tr>
+<tr>
+<td><strong>Win rate</strong></td>
+<td>wins as a percentage of bets</td>
+<td>wins and losses</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Bets</strong></td>
+<td>bets placed</td>
+<td>the run time</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Losing streak</strong></td>
+<td>the current losing streak</td>
+<td>the longest one of the session</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>A number too wide for its card is shown smaller, never cut off.</p>
+<h3 id="pop-out-and-help">Pop out and Help</h3>
+<p>The Strategy page's <strong>Builder</strong> and <strong>Programmer</strong> tabs have a <strong>Pop out</strong> button that opens the tab in a window of its own, so you
+can edit a script and watch the Session page side by side. The tab in the main window then says where it is and offers
+<strong>Show window</strong> and <strong>Put it back</strong>; closing the extra window also puts the tab back. Closing WinLabs closes it too.</p>
+<p><strong>Help</strong> and <strong>F1</strong> open this guide in a Help window, at the section of the page you are on. In the script editor, F1 on a
+name such as <code>nextbet</code> or <code>dobet</code> opens that name's entry. If the Help window cannot show the guide (it needs the Microsoft
+Edge WebView2 runtime, which comes with Windows 11), it opens in your browser instead.</p>
+<h2 id="a-first-run">A first run</h2>
+<p>On a new installation the Casino page has a short list, <strong>First steps</strong>: choose a strategy, try it offline, set your limits, start
+betting. Each step has a button that takes you there and gets a tick once it is done; <strong>Hide</strong> closes the list. In more detail:</p>
+<ol>
+<li><strong>Casino</strong> page: pick <strong>Simulation (offline)</strong> and set the <strong>Starting balance</strong>. It bets fake money with the
+same maths as the real casinos.</li>
+<li><strong>Strategy</strong> page: on the <strong>Programmer</strong> tab, pick a sample script from the list, such as <code>martingale.lua</code>, or write your own.
+To make one without code, use the <strong>Builder</strong> tab and press <strong>Save and use</strong>. <strong>Simulate...</strong> shows at once what the strategy
+does over a million bets (see <a href="#the-simulate-window">The Simulate window</a>).</li>
+<li><strong>Limits</strong> page: switch on at least <strong>Stop after losing</strong>, the stop-loss.</li>
+<li>Press <strong>Start betting</strong>. Watch the headline numbers and the <strong>Session</strong> page, with its <strong>Overview</strong>,
+<strong>Dashboard</strong>, <strong>Chances</strong> and <strong>Console</strong> tabs.</li>
+<li><strong>Pause</strong> holds the next bet, <strong>Stop</strong> ends the run. The status line says why a run ended.</li>
+<li>When the strategy behaves as you expect, pick a live casino on the <strong>Casino</strong> page, paste your API key, press
+<strong>Refresh</strong> to load your coins, pick a coin and start again. WinLabs shows what it is about to bet and asks before the first real bet.</li>
+</ol>
+<h2 id="the-casino-page">The Casino page</h2>
+<p><img src="images/app-casino.png" alt="The Casino page" /></p>
+<p>Where the bets go, and with which coin. The page shows only the settings of the casino you picked: the starting balance for the
+simulation, the connection for a live casino. The whole page is locked while a run is active.</p>
+<h3 id="casino-and-coin">Casino and coin</h3>
+<p><strong>Casino</strong> picks where to bet:</p>
+<table>
+<thead>
+<tr>
+<th>Casino</th>
+<th>Games</th>
+<th>API key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simulation (offline)</td>
+<td>Dice, Range Dice, <a href="#limbo">Limbo</a></td>
+<td>none: fake money, same maths as the real site</td>
+</tr>
+<tr>
+<td>DuckDice</td>
+<td>Dice, Range Dice</td>
+<td>a Bot API key from your DuckDice account (<a href="https://duckdice.io/bot-api">duckdice.io/bot-api</a>)</td>
+</tr>
+<tr>
+<td>WolfBet</td>
+<td>Dice</td>
+<td>the API token from your WolfBet account (Settings, API)</td>
+</tr>
+<tr>
+<td>SpinBazz</td>
+<td>Dice (Speed Dice, in EUR or USD)</td>
+<td>an API key from your SpinBazz profile page; support must switch the API on first (<a href="https://www.spinbazz.com/dice-api">spinbazz.com/dice-api</a>)</td>
+</tr>
+<tr>
+<td>Stake</td>
+<td>Dice, <a href="#limbo">Limbo</a></td>
+<td>the API token from your Stake account (Settings, Security). Stake sits behind a Cloudflare check: the first Refresh or Start opens a Stake window, which closes by itself once the check is passed (no login needed). Stake has no published bot API: WinLabs uses the site's own web API, so try a very small bet first</td>
+</tr>
+</tbody>
+</table>
+<p>Under the casino, <strong>Games</strong> lists the games WinLabs can bet there and the limits of each.</p>
+<p><strong>Coin</strong> lists the coins with their balances. Press <strong>Refresh</strong> to read them from the casino again (after entering the API
+key, after a deposit, or after changing <strong>Bet with</strong>). The line under it says how the last refresh went.</p>
+<p><strong>Starting balance</strong>, shown with <strong>Simulation (offline)</strong>, is the fake balance a simulated run starts from.</p>
+<h3 id="api-key-and-site-address">API key and site address</h3>
+<p><img src="images/app-casino-live.png" alt="The Casino page with a live casino" /></p>
+<p>Shown under <strong>Connection</strong> when a live casino is picked.</p>
+<ul>
+<li><strong>API key / token</strong>: paste the key from your casino account. It is hidden as you type. Without one, a live run does not
+start and the status line says so.</li>
+<li><strong>Connect / log in</strong>: checks the key and loads your coins (the line under <strong>Coin</strong> says <em>Connected to ...</em>). For Stake it
+first opens Stake in a window, which stays open: pass the Cloudflare check there, log in if you want to copy your API
+token (Settings, Security), and press <strong>Done</strong>. The window
+is a browser with its own profile on this PC (<code>%LOCALAPPDATA%\WinLabs\WebView2</code>), so a login made there can stay in it, as in
+any browser. WinLabs itself bets with the API token, not with that login.</li>
+<li><strong>Disconnect</strong>: forgets the account's coins and closes Stake's browser window. The API key is kept; press <strong>Connect / log in</strong>
+to use the casino again.</li>
+<li><strong>Remember the key</strong>: ticked, the key is saved encrypted for your Windows user (DPAPI), so it is there next time. Unticked,
+it is kept only until you close WinLabs.</li>
+<li><strong>Site address / mirror</strong>: leave it blank to use the casino's own address, or pick or type an official mirror. <strong>Add to
+list</strong> keeps the address you typed in the list, <strong>Remove from list</strong> takes it out. It must start with <code>https://</code>. Only use an
+address you trust: your API key is sent to it.</li>
+</ul>
+<h3 id="bet-with-duckdice">Bet with (DuckDice)</h3>
+<p>With DuckDice selected, <strong>Bet with</strong> picks what your bets count towards. They always use your main balance. You can also set it in the side bar, under the coin.</p>
+<table>
+<thead>
+<tr>
+<th>Bet with</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main balance</td>
+<td>bets your main balance, nothing more</td>
+</tr>
+<tr>
+<td>Wagering bonus</td>
+<td>bets your main balance, with every bet counted towards the coin's active wagering bonus</td>
+</tr>
+<tr>
+<td>Time Limited Event (TLE)</td>
+<td>bets your main balance, with every bet entered in the active Time Limited Event</td>
+</tr>
+</tbody>
+</table>
+<p>In Bonus mode, WinLabs finds the coin's active wagering bonus; in TLE mode, your account's active TLE. Every bet carries
+it, so DuckDice counts the bet towards that bonus or event. Neither has a balance of its own: the bets, the balance shown
+and the &quot;bet is more than the balance&quot; check all use your main balance. If there is no active bonus for the coin, or no
+active TLE, the run does not start and WinLabs says so. The mode cannot change during a run; a new mode applies from the
+next run.</p>
+<h3 id="changing-coin-during-a-run">Changing coin during a run</h3>
+<p>The coin in the side bar can change during a run (on the Casino page it is locked). The run switches before its next bet:
+WinLabs reads the new coin's balance from the casino, and <strong>bet amounts are not converted</strong>, so a bet of 1 DOGE becomes a bet
+of 1 ETH. On a live casino it asks first. The stop-loss and take-profit start counting again in the new coin. A script can
+do the same by setting <a href="#currency"><code>currency</code></a>.</p>
+<h2 id="the-strategy-page">The Strategy page</h2>
+<p>Where you make the strategy a run uses. It has two tabs: <strong>Builder</strong>, for rules made without code, and <strong>Programmer</strong>, for
+Lua scripts. Each tab has its own <strong>Pop out</strong> button and opens in its own window. <strong>Simulate...</strong>, at the right of the tabs, tries
+the strategy of the tab you are on offline (see <a href="#the-simulate-window">The Simulate window</a>). If you leave the Builder with changes that
+are not saved yet, for the Programmer tab or for another page, WinLabs asks to save them first. <strong>Not saved</strong> marks either tab while it has such changes.</p>
+<h3 id="the-builder-tab">The Builder tab</h3>
+<p>Makes a strategy out of <strong>IF ... THEN ...</strong> rules, without writing code. Set what to bet under <strong>Start with</strong>, press
+<strong>Add rule</strong>, pick a condition and an action, and press <strong>Save and use</strong>: the builder writes them as a
+script under the strategy's <strong>Name</strong> and selects it on the Programmer tab. Give each strategy a name of its own to keep several.</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Help</strong></td>
+<td>Opens this guide at the <a href="#strategy-builder">Strategy builder</a> part.</td>
+</tr>
+<tr>
+<td><strong>Pick a prebuilt strategy to see what it does</strong> and <strong>Load</strong></td>
+<td>The list at the top left. Picking one shows what it does; <strong>Load</strong> fills the builder with a <a href="#samples">prebuilt strategy</a> for Dice, Range Dice or Limbo, after asking if there are rules.</td>
+</tr>
+<tr>
+<td><strong>Pop out</strong></td>
+<td>Opens the builder in its own window.</td>
+</tr>
+<tr>
+<td><strong>Name</strong></td>
+<td>The strategy's name, and the name of its script: <em>Night run</em> is saved as <code>Night run.lua</code>. A sample or a file brings its own name, with a number after it when you already have that script.</td>
+</tr>
+<tr>
+<td><strong>Open file...</strong></td>
+<td>Loads the rules from a strategy file (<code>.dbstrategy</code>) saved earlier.</td>
+</tr>
+<tr>
+<td><strong>Save to file...</strong></td>
+<td>Saves the rules as a strategy file wherever you choose, without making a script of them.</td>
+</tr>
+<tr>
+<td><strong>Save and use</strong></td>
+<td>Saves the rules as a script of that name in your scripts folder and selects it (<strong>Ctrl+S</strong>). It asks before it replaces another script of the same name. Only while no run is active.</td>
+</tr>
+<tr>
+<td><strong>Clear rules</strong></td>
+<td>Removes every rule after asking; <strong>Start with</strong> stays. Nothing is saved until <strong>Save and use</strong>.</td>
+</tr>
+<tr>
+<td><strong>Diagram</strong> / <strong>List</strong></td>
+<td>Above the rules: shows them as a <a href="#the-rules-as-a-diagram">diagram</a>, and goes back to the list.</td>
+</tr>
+<tr>
+<td><strong>Collapse all</strong> / <strong>Expand all</strong></td>
+<td>Next to <strong>Diagram</strong>: folds every rule while any is open, otherwise opens them all. A collapsed rule shows only its header with the one-line summary. Rules start collapsed when a script, file or sample is loaded; one made with <strong>Add rule</strong> starts open.</td>
+</tr>
+</tbody>
+</table>
+<p>A line in red says which rule has a value that is not allowed. Every part of a rule
+is explained in the <a href="#strategy-builder">Strategy builder</a> part of this guide, with worked examples.</p>
+<h3 id="the-programmer-tab">The Programmer tab</h3>
+<p><img src="images/app-strategy.png" alt="The Programmer tab" /></p>
+<p>The script a run uses, in a Lua editor with colours, autocomplete and a syntax check.</p>
+<ul>
+<li>The <strong>list</strong> at the top picks a script from your scripts folder (<code>%APPDATA%\WinLabs\Scripts</code>). It is locked during a run.</li>
+<li><strong>Open...</strong> opens a <code>.lua</code> file from anywhere; one from outside the scripts folder is copied into it (WinLabs asks before it
+replaces a different script of the same name).</li>
+<li><strong>Save script</strong> saves your changes (<strong>Ctrl+S</strong>); <strong>Save as...</strong> saves under another name. If you pick another script or close WinLabs
+with changes that are not saved, WinLabs asks what to do with them.</li>
+<li><strong>Help</strong> opens this guide at <a href="#getting-started">Lua scripts</a>; <strong>Pop out</strong> opens the editor in its own window.</li>
+<li>The line under the editor says whether the script parses; a problem is in red, and its line is marked in the editor.</li>
+</ul>
+<p>The editor's keys (<strong>Ctrl+S</strong>, <strong>Ctrl+Space</strong>, <strong>Ctrl+F</strong>, <strong>Ctrl+/</strong>, <strong>Alt+Shift+F</strong>, <strong>F1</strong>) and the right-click menu are in
+<a href="#the-editor">The editor</a>. What a script can set and read is in the <a href="#getting-started">Lua scripts</a> part.</p>
+<h2 id="the-simulate-window">The Simulate window</h2>
+<p><img src="images/app-simulate.png" alt="The Simulate window after a simulation" /></p>
+<p>Plays a strategy offline at full speed, with fake money, to show what it does over many bets. Press <strong>Simulate...</strong> on the
+<a href="#the-strategy-page">Strategy page</a>: it takes the rules of the <strong>Builder</strong> tab or the script of the <strong>Programmer</strong> tab, whichever
+you are on, as they are now, saved or not. No real bets are placed and the Session page is not touched, so you can simulate while a
+run is going.</p>
+<p>Press <strong>Start</strong> to simulate and <strong>Stop</strong> to end it early. Every <strong>Start</strong> reads the strategy again, so change it, press <strong>Start</strong>
+and compare. Closing the window stops the simulation; the settings stay until you close WinLabs.</p>
+<h3 id="simulation-settings">Simulation settings</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Starting balance</strong></td>
+<td>the fake balance; at first the <strong>Starting balance</strong> of the Casino page</td>
+</tr>
+<tr>
+<td><strong>Number of bets</strong></td>
+<td>how many bets to play, from 1 to 100,000,000; 1,000,000 at first</td>
+</tr>
+<tr>
+<td><strong>Number of runs</strong></td>
+<td>1 shows one run in detail; more, up to 1,000, play the strategy again and again and compare the results: see <a href="#many-runs">Many runs</a></td>
+</tr>
+<tr>
+<td><strong>Bet log</strong></td>
+<td>for one run: keeps the bets so <strong>Save bets</strong> can write them to a file, up to the first 5,000,000. Off is faster</td>
+</tr>
+<tr>
+<td><strong>Show chart</strong></td>
+<td>draws the profit curve</td>
+</tr>
+<tr>
+<td><strong>Latest bets in the chart</strong></td>
+<td>how many bets the curve shows, from 1 to 100,000</td>
+</tr>
+</tbody>
+</table>
+<p>The stop-loss, the take-profit and the largest single bet of the <a href="#the-limits-page">Limits page</a> apply too; its maximum number of
+bets and its delay do not. The games and their limits are those of the casino picked on the Casino page, so a strategy that would be
+refused there is refused here.</p>
+<h3 id="reading-the-simulation">Reading the simulation</h3>
+<ul>
+<li>The bar at the top shows how far it is, the balance, and the time running and left. When it ends, the line above the bar says
+why: all the bets played, a limit reached, <code>stop()</code>, an error in the script, or a bet larger than the balance. A real run pauses
+when the balance is too low; a simulation ends, because nobody can add funds.</li>
+<li><strong>Basic</strong>, <strong>More</strong> and <strong>Streaks</strong> hold the numbers of the <a href="#the-stats-tab">Stats tab</a>, for this simulation. <strong>Streaks</strong> also
+shows how many streaks had each length; the last bar counts those of 12 or more.</li>
+<li><strong>Profit over bets</strong> is the profit curve. <strong>Freeze</strong> holds it still while the simulation goes on, and <strong>Reset</strong> starts it again from the
+latest bet; the numbers stay.</li>
+<li><strong>Save bets</strong> writes the bets to a CSV file: number, nonce, game, side, chance, roll, amount, profit, balance and result.</li>
+<li>What the script writes with <code>log()</code> or <code>print()</code> is not shown. To read it, run the script on the <strong>Simulation (offline)</strong> casino.</li>
+</ul>
+<h3 id="many-runs">Many runs</h3>
+<p><img src="images/app-simulate-runs.png" alt="The Simulate window after 1,000 runs" /></p>
+<p>One simulation is one sequence of luck. Set <strong>Number of runs</strong> above 1 and WinLabs plays the strategy that many times, each run with
+the same starting balance and new seeds, then shows how they compare:</p>
+<ul>
+<li>The sentence at the top: how many runs ended ahead, and how many <strong>went broke</strong>, which means the next bet was larger than what was
+left.</li>
+<li><strong>Profit of a run</strong>: the best and the worst run, the middle one, a lucky and an unlucky one (1 run in 10 did better, or worse), and
+the average.</li>
+<li><strong>How the runs ended</strong>: every bet played, a limit reached, <code>stop()</code>, or broke.</li>
+<li><strong>Runs by profit</strong>: how many runs ended at each profit, the worst at the left and the best at the right.</li>
+</ul>
+<p>In the picture, a martingale without a cap ends ahead in more than half of the runs, and still the average run loses: the runs that go
+broke lose more than the others win. One simulation could easily have shown you a winner.</p>
+<p>Many runs use half of the processor's cores, so a run that is betting meanwhile is not held up. <strong>Stop</strong> ends them early; only the
+finished runs count. There is no bet log, chart or seeds for them.</p>
+<h3 id="the-seeds-of-a-simulation">The seeds of a simulation</h3>
+<p>Every single simulation draws its rolls from new random seeds, shown at the left: a <strong>server seed</strong>, its hash, and a <strong>client seed</strong>. Each
+roll comes from the HMAC-SHA512 of the client seed and the bet's nonce, keyed with the server seed, so the rolls can be checked
+afterwards. This is WinLabs' own scheme, not the one of your casino: the seeds do not predict anything there.</p>
+<blockquote>
+<p>One simulation is one sequence of luck. Play <a href="#many-runs">many runs</a> before you trust a result: a strategy that ends ahead once
+may lose everything the next time.</p>
+</blockquote>
+<h2 id="the-limits-page">The Limits page</h2>
+<p><img src="images/app-limits.png" alt="The Limits page" /></p>
+<p>Safety limits that apply to every script. A run ends when one is reached, and the status line says which.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Ends the run when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stop after losing</strong></td>
+<td>the loss since this run started reaches this amount (the stop-loss)</td>
+</tr>
+<tr>
+<td><strong>Stop after winning</strong></td>
+<td>the profit since this run started reaches this amount (the take-profit)</td>
+</tr>
+<tr>
+<td><strong>Stop after a number of bets</strong></td>
+<td>this many bets have been placed in the run</td>
+</tr>
+<tr>
+<td><strong>Never bet more than</strong></td>
+<td>the next bet would be larger than this</td>
+</tr>
+<tr>
+<td><strong>Delay between bets</strong></td>
+<td>not a limit: the pause between bets, in milliseconds</td>
+</tr>
+</tbody>
+</table>
+<p>Each limit has a switch. Off, it does nothing, and the number stays in the box for the next time. On, it needs a number above 0: the
+box says in red what is wrong, and a run does not start until it is right. Both <code>0.5</code> and <code>0,5</code> are half a coin.</p>
+<p>A bet below 0 always stops the run, and a bet larger than the balance pauses it (see
+<a href="#the-run-buttons">The run buttons</a>). Limits are read when a run starts, so the page is locked during a run. Amounts are in
+the coin being bet, shown next to each box. They count from the start of each run, even though the headline totals carry on from
+earlier runs; after a coin switch, the stop-loss and take-profit count again from the switch.</p>
+<h2 id="the-session-page">The Session page</h2>
+<p>What the current session did, on five tabs:</p>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#the-overview-tab">Overview</a></td>
+<td>the profit and bet size charts above the latest bets; or every chart, or the bets alone</td>
+</tr>
+<tr>
+<td><a href="#the-dashboard-tab">Dashboard</a></td>
+<td>nine charts that you pick, move and resize</td>
+</tr>
+<tr>
+<td><a href="#the-stats-tab">Stats</a></td>
+<td>every number of the session</td>
+</tr>
+<tr>
+<td><a href="#the-chances-tab">Chances</a></td>
+<td>what every win chance would have done</td>
+</tr>
+<tr>
+<td><a href="#the-console-tab">Console</a></td>
+<td>the log and the Lua console</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Stats</strong> and <strong>Chances</strong> tabs can be hidden in <a href="#pages">Settings</a>.</p>
+<h3 id="the-overview-tab">The Overview tab</h3>
+<p><img src="images/app-session.png" alt="The Overview tab of the Session page" /></p>
+<p>The profit and bet size charts above the latest bets, so you can watch a run on one tab. <strong>Show</strong>, at the top right, picks what the
+tab holds:</p>
+<ul>
+<li><strong>Charts and bets</strong>: both. Drag the bar between them to give either more room.</li>
+<li><strong>All charts</strong>: the <a href="#the-session-charts">session charts</a>, the combined one included.</li>
+<li><strong>Bets only</strong>: the <a href="#the-bet-list">bet list</a>.</li>
+</ul>
+<p>WinLabs remembers the choice.</p>
+<h3 id="the-session-charts">The session charts</h3>
+<p><img src="images/app-chart.png" alt="The Overview tab showing all charts" /></p>
+<p><strong>All charts</strong> gives the charts the whole tab and adds a third one:</p>
+<ul>
+<li><strong>Top</strong>: the session profit after each bet. The line is green above your starting balance and red below it.</li>
+<li><strong>Middle</strong>: the size of each bet, on the same bet axis, so you can see what a run of losses cost.</li>
+<li><strong>Bottom</strong>: the <strong>combined chart</strong>, everything on one bet axis to see what happened together. The lines are the profit (with a
+filled green dot for a win and a hollow red one for a loss when there is room), the drawdown, the expected profit and the bet
+size, on the scale at the left. The bars behind them are the streaks, on the scale at the right: winning up, losing down.</li>
+</ul>
+<p>Hover over a chart for the exact values of a bet. How many bets the charts show is set on the
+<a href="#the-settings-page">Settings</a> page (<strong>Bets shown</strong>; 0 shows all).</p>
+<h3 id="the-bet-list">The bet list</h3>
+<p><img src="images/app-bets.png" alt="The Overview tab showing the bets only" /></p>
+<p><strong>Bets only</strong> gives the list the whole tab. It holds the latest 300 bets, newest at the top: green for a win, red for a loss.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#</td>
+<td>the bet's number in the session</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>when it settled</td>
+</tr>
+<tr>
+<td>Game</td>
+<td>Dice, Range Dice or Limbo</td>
+</tr>
+<tr>
+<td>Side</td>
+<td>High (over) or Low (under); for Range Dice, In or Out and the window, such as <code>In 2500-7499</code>; for Limbo, the target, such as <code>Limbo 2.00x</code></td>
+</tr>
+<tr>
+<td>Chance %</td>
+<td>the win chance</td>
+</tr>
+<tr>
+<td>Multiplier</td>
+<td>what a win pays, the bet included</td>
+</tr>
+<tr>
+<td>Roll</td>
+<td>the number rolled; for Limbo, 99 divided by the multiplier drawn, so the bet won if this is not above the win chance</td>
+</tr>
+<tr>
+<td>Nonce</td>
+<td>the casino's number for the roll, to check it on the casino's site</td>
+</tr>
+<tr>
+<td>Amount</td>
+<td>the bet</td>
+</tr>
+<tr>
+<td>Profit</td>
+<td>what the bet won or lost</td>
+</tr>
+<tr>
+<td>Result</td>
+<td>Win or Loss</td>
+</tr>
+</tbody>
+</table>
+<p>Every bet, not just the latest 300, can be kept in the <a href="#bet-database">bet database</a>.</p>
+<h3 id="the-dashboard-tab">The Dashboard tab</h3>
+<p><img src="images/app-dashboard.png" alt="The Dashboard tab of the Session page" /></p>
+<p>Nine charts of the session on one tab. Hover over a chart for exact values, and over its title for what it shows.</p>
+<table>
+<thead>
+<tr>
+<th>Chart</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Profit</strong></td>
+<td>the session profit after each bet: green above the start, red below</td>
+</tr>
+<tr>
+<td><strong>Actual vs expected profit</strong></td>
+<td>the session profit next to what the odds predicted for the same bets: the house edge on the amount wagered</td>
+</tr>
+<tr>
+<td><strong>Bet size</strong></td>
+<td>how much each bet put at risk</td>
+</tr>
+<tr>
+<td><strong>Drawdown</strong></td>
+<td>how far the profit is below its highest so far</td>
+</tr>
+<tr>
+<td><strong>Rolling win rate</strong></td>
+<td>the win rate over the latest 100 bets, next to the average chance of the same bets</td>
+</tr>
+<tr>
+<td><strong>Streak timeline</strong></td>
+<td>the streak each bet was part of: wins in a row go up, losses in a row go down</td>
+</tr>
+<tr>
+<td><strong>Streak lengths</strong></td>
+<td>how many finished streaks had each length: winning ones up, losing ones down</td>
+</tr>
+<tr>
+<td><strong>Roll distribution (dice)</strong></td>
+<td>how often each roll came up. <strong>Exact rolls</strong> draws a bar for each roll from 0.00 to 99.99; off, 200 bars of half a number each, which shows better how even the rolls are. Limbo is not counted</td>
+</tr>
+<tr>
+<td><strong>Bet speed</strong></td>
+<td>bets per second over the betting time, pauses left out</td>
+</tr>
+</tbody>
+</table>
+<p>The last three cover the whole session. The others show the latest bets, as many as <strong>Bets shown</strong> in
+<a href="#appearance-charts-and-sounds">Settings</a> says.</p>
+<p><strong>To arrange the charts</strong>, press <strong>Customize</strong>:</p>
+<ul>
+<li>Tick the charts you want in the list at the top; the <strong>X</strong> on a chart also takes it off.</li>
+<li>Drag a chart to move it, or its bottom right corner to change its size. The others make room and close the gaps.</li>
+<li><strong>Reset layout</strong> brings all nine back in their first places and sizes.</li>
+<li>Press <strong>Done</strong> to finish. The layout is saved as you go.</li>
+</ul>
+<p><strong>To keep several layouts</strong>, type a name under <strong>Save this layout as</strong> and press <strong>Save setup</strong> (<strong>Replace setup</strong> when the name is
+taken). Pick one in the <strong>Setup</strong> list, which you can use without <strong>Customize</strong> too. <strong>Default</strong> is the first layout. <strong>Unsaved
+layout</strong> holds changes you have not saved under a name, so you can look at another setup and come back. <strong>Delete setup</strong> deletes the
+setup of that name; the charts on screen stay as they are.</p>
+<h3 id="the-stats-tab">The Stats tab</h3>
+<p><img src="images/app-stats.png" alt="The Stats tab of the Session page" /></p>
+<p>Every number of the session, in the manner of DiceBot's stats panel. Like the
+<a href="#the-headline-numbers">headline numbers</a>, it counts from the last <strong>Reset stats</strong> and refreshes during a run. Green with <code>+</code>
+or ▲ is good news, red with <code>-</code> or ▼ bad. Hover over a name to see what it means.</p>
+<p>At the top, an overview:</p>
+<ul>
+<li>Four cards: <strong>Luck</strong>, <strong>Return on wagered</strong>, <strong>Largest drawdown</strong> and <strong>Bets per second</strong>. The first two turn green when they are
+good news and red when they are bad.</li>
+<li><strong>Win rate</strong>: the inner ring is the share of bets won, the outer one the share the odds predicted.</li>
+<li><strong>Streaks</strong>: the current streak, and small charts of how many winning and losing streaks ended after 1, 2, 3 ... bets (the last
+bar is 12 or more) above the longest of each.</li>
+<li><strong>Session profit</strong>: the profit line of the session, with its highest, its lowest and the profit per bet.</li>
+<li><strong>Bets by game</strong>: how many bets were High, Low, Range Dice and Limbo.</li>
+</ul>
+<p>Below it, every number in groups:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Numbers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Profit</strong></td>
+<td>profit; the highest and lowest the profit reached; the largest drawdown (the largest fall from an earlier high); profit per bet; return on wagered (profit as a percentage of the amount wagered); the highest and lowest balance</td>
+</tr>
+<tr>
+<td><strong>Bets and luck</strong></td>
+<td>bets, wins, losses, win rate; the expected win rate (the average chance bet) and expected wins (the sum of every bet's chance); <strong>Luck</strong>, wins against expected wins: 100% is exactly what the odds predicted, above it luckier</td>
+</tr>
+<tr>
+<td><strong>Streaks</strong></td>
+<td>the current streak; the longest and the average winning and losing streaks</td>
+</tr>
+<tr>
+<td><strong>Bet sizes</strong></td>
+<td>wagered; the average, largest and smallest bet; the most one bet won and lost</td>
+</tr>
+<tr>
+<td><strong>Rolls</strong></td>
+<td>how many bets were High, Low, Range Dice and Limbo; the average roll (fair rolls average about 49.99)</td>
+</tr>
+<tr>
+<td><strong>Speed</strong></td>
+<td>bets per second; profit and wagered per hour, from the run time</td>
+</tr>
+</tbody>
+</table>
+<p>The groups fill the width of the tab: a wider window puts more of them side by side, a narrower one fewer.</p>
+<h2 id="the-chances-tab">The Chances tab</h2>
+<p><img src="images/app-chances.png" alt="The Chances tab of the Session page after a simulated run" /></p>
+<p>The Session page's <strong>Chances</strong> tab. Every roll of the run, checked against a ladder of win chances: for each chance, what betting <strong>High</strong> (roll over) and
+<strong>Low</strong> (roll under) would have won, whatever your script actually bet. Use it to see how long a chance can go without a win
+before you build a strategy on it.</p>
+<h3 id="the-chance-list">The chance list</h3>
+<ul>
+<li><strong>Chances</strong>: the win chances to follow, in percent, separated by commas (0.01 to 98, a point for decimals). Leave it blank,
+or press <strong>Default list</strong>, for the default ladder. A mistake is shown in red under the box. Chances your script bets at are
+added by themselves. A new list is used from the next run.</li>
+<li><strong>Rolls shown</strong>: how many of the latest rolls the strip shows. Changing it keeps the counts.</li>
+<li><strong>Track chances</strong>: untick it to save work on very fast runs; ticked again, it counts from the next roll. Builder strategies
+that use the <a href="#chance-rolls-since-win">Chance conditions</a> keep their own counts either way. Hiding the tab in
+<a href="#pages">Settings</a> stops the counting too.</li>
+</ul>
+<h3 id="reading-the-ladder">Reading the ladder</h3>
+<p>Each row is a chance, lowest first. High wins when the roll is in the top <em>chance</em>% of 0-99.99, Low when it is in the bottom
+<em>chance</em>%.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strip</td>
+<td>the latest rolls, newest on the right. A block in the top lane is a roll High would have won, in the bottom lane one Low would have won; gaps are misses</td>
+</tr>
+<tr>
+<td>Since</td>
+<td>rolls since that side last won</td>
+</tr>
+<tr>
+<td>Worst</td>
+<td>the longest run of rolls without a win</td>
+</tr>
+<tr>
+<td>Avg</td>
+<td>the average run without a win; a chance of <em>p</em>% averages about 100/<em>p</em></td>
+</tr>
+</tbody>
+</table>
+<p>A blue dot marks the chance of the latest bet. In a narrow window the less important columns are hidden. Scroll with the
+mouse wheel when the ladder is long.</p>
+<h3 id="the-bets-of-one-chance">The bets of one chance</h3>
+<p>Click a chance to see the latest bets against it: the roll, whether High and Low would have won, your own bet, its result
+and profit. The line at the top compares how often each side won with what the odds predict, and counts your bets at that
+chance. Bets at that chance are in bold; <strong>Only my bets at this chance</strong> hides the others. The list is a snapshot of the
+newest 300 bets: during a run, press <strong>Refresh</strong> to read them again. Close it with ✕, <strong>Esc</strong> or a click outside.</p>
+<p><img src="images/app-chance-details.png" alt="The bets of one chance" /></p>
+<h2 id="the-console-tab">The Console tab</h2>
+<p><img src="images/app-log.png" alt="The Console tab of the Session page" /></p>
+<p>The Session page's <strong>Console</strong> tab. What the bot did, newest line at the bottom: when a run started and on what, coin switches, your script's <code>log()</code> and
+<code>print()</code> output, errors, and why a run ended (see <a href="#when-a-run-stops">When a run stops</a>). The view follows new lines; scroll up
+to read and it stays put, scroll back to the bottom to follow again. The latest 3000 lines are kept.</p>
+<p>To copy lines, select them (click, <strong>Shift</strong>+click or <strong>Ctrl</strong>+click for several, <strong>Ctrl+A</strong> for all) and press <strong>Ctrl+C</strong>, or
+right-click for <strong>Copy</strong>, <strong>Copy all</strong> and <strong>Select all</strong>. Lines are copied in the order they appear, one per line.</p>
+<p>The box at the bottom is the <strong>Lua console</strong>: during a run, a line typed there runs inside the script before its next bet (at
+once while paused). Set a value (<code>nextbet = 0.0001</code>), call a function (<code>stop()</code>), or type an expression (<code>balance</code>) to see its
+value. <strong>Enter</strong> or <strong>Run</strong> runs it; <strong>Up</strong> and <strong>Down</strong> go through earlier lines. See <a href="#the-console">The console</a>.</p>
+<h2 id="the-settings-page">The Settings page</h2>
+<p><img src="images/app-settings.png" alt="The Settings page" /></p>
+<p>Laid out like the settings of VS Code: a search box at the top, the categories on the left and the settings on the right.</p>
+<ul>
+<li><strong>Search settings</strong>: type words to show only the settings that have all of them (in the name, the description or the
+category). The categories list counts what each one has left. <strong>Esc</strong> clears the search.</li>
+<li><strong>Categories</strong>: a click jumps to that category; scrolling the settings moves the selection with them.</li>
+<li>A <strong>bar on the left</strong> of a setting means it is not at its default. Point at it to show its <strong>reset</strong> button, which puts
+that one setting back.</li>
+</ul>
+<h3 id="appearance-charts-and-sounds">Appearance, charts and sounds</h3>
+<ul>
+<li><strong>Dark mode</strong>: dark colours; off, light ones. It applies at once, to every window and to this guide. The <strong>Dark mode</strong> switch in
+System status is the same setting.</li>
+<li><strong>Size</strong>: how large text, buttons and charts are in every window, from 90% to 150%.</li>
+<li><strong>Bets shown</strong>: how many of the latest bets the charts of the Session page show; 0 shows all.</li>
+<li><strong>Script sounds</strong>: whether <a href="#ching"><code>ching()</code></a> and <a href="#alarm"><code>alarm()</code></a> make a sound.</li>
+</ul>
+<h3 id="pages">Pages</h3>
+<p>Switch off the tabs you do not use; they go at once, and the choice is kept. All three are on by default.</p>
+<ul>
+<li><strong>Builder</strong>: the <a href="#the-builder-tab">Builder tab</a> of the Strategy page; hidden, the page shows only Programmer. Scripts
+made with it still run when it is hidden, and changes not saved yet are still there when it comes back. A builder popped
+out in its own window closes.</li>
+<li><strong>Chances</strong>: the <a href="#the-chances-tab">Chances tab</a> of the Session page. Hidden, rolls are not counted against the ladder, which spares the
+work on fast runs; shown again, it counts from the next roll.</li>
+<li><strong>Session stats</strong>: the <a href="#the-stats-tab">Stats tab</a> of the Session page. Its numbers are still counted while it is
+hidden, so they are right when it comes back.</li>
+</ul>
+<h3 id="your-data">Your data</h3>
+<p>Shows the data folder (<code>%APPDATA%\WinLabs</code>). <strong>Open data folder</strong> and <strong>Open scripts folder</strong> open them in Explorer. Your
+scripts and settings stay there when WinLabs updates.</p>
+<h3 id="bet-database">Bet database</h3>
+<ul>
+<li><strong>Save every bet to the database</strong>: keeps every settled bet in a SQLite file (<code>bets.db</code> in the data folder by default).</li>
+<li><strong>Change location...</strong> picks another file. Picking an existing file adds to it; the old file is not moved.
+<strong>Use default</strong> goes back to <code>bets.db</code>; <strong>Open folder</strong> opens the folder that holds it.</li>
+<li>Only while no run is active. Avoid the WinLabs install folder: updates replace it.</li>
+</ul>
+<h3 id="remote-control">Remote control</h3>
+<p>Lets <strong>WinLabs Dashboard</strong> watch this WinLabs and start, pause, stop and set it up, from this PC or another one. The
+dashboard can also read the coins of your casino account and open, edit and save your scripts. A script saved from the
+dashboard replaces the one on the <strong>Strategy</strong> page when it is the selected script; a run in progress keeps the code it
+started with.</p>
+<ul>
+<li><strong>Who can connect</strong>: <strong>Off</strong> (the default), <strong>This PC only</strong>, or <strong>This PC and the network</strong>. For the network, allow WinLabs
+when Windows Firewall asks.</li>
+<li><strong>Port</strong>: 1024 to 65535; press <strong>Tab</strong> to apply. The line under it says whether WinLabs is listening.</li>
+<li><strong>Copy connection line</strong> copies the line to paste in the Dashboard's <strong>Add bot</strong>.</li>
+<li><strong>New token</strong> makes a new password: every dashboard that has the old line is locked out.</li>
+</ul>
+<p>The connection is encrypted and the dashboard checks it is talking to this WinLabs. <strong>The connection line holds the
+password</strong>: anyone with it can bet with your account and change your scripts, so keep it private. A run started from a dashboard does not ask the
+live-betting question here; the dashboard asks it. Changes to a script that are not saved here are kept as a copy, such as
+<code>martingale (unsaved).lua</code>, before a dashboard replaces the script. Every command received (not the status reads) is written to the Console tab with the address it
+came from.</p>
+<h3 id="updates">Updates</h3>
+<p><strong>Check on start</strong>: the same switch as <strong>Check for updates when the app starts</strong> on the <a href="#the-updates-page">Updates page</a>.</p>
+<h3 id="reset-to-defaults">Reset to defaults</h3>
+<p><strong>Reset limits and preferences</strong> puts the safety limits, the delay, sounds, chart size and simulation balance back to their
+defaults, after asking. This switches your stop-loss off too. Your API key, update token, casino and scripts are kept. Only while no run is active.</p>
+<h2 id="the-updates-page">The Updates page</h2>
+<p>Shows the version you have. <strong>Check for updates when the app starts</strong> checks at every start (the side bar then shows
+<strong>Updates (new)</strong> when there is one). <strong>Check now</strong> checks at once; <strong>Download and install</strong> downloads the new version, closes
+WinLabs, updates it and starts it again, after asking. Stop any run first. The release notes of the new version are shown
+underneath.</p>
+<p>An update replaces the install folder only: your scripts, settings and bets are in the data folder and are kept.</p>
+<h2 id="keyboard-and-mouse">Keyboard and mouse</h2>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Key</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anywhere</td>
+<td><strong>F1</strong></td>
+<td>this guide, at the section for the page</td>
+</tr>
+<tr>
+<td>Anywhere</td>
+<td><strong>F5</strong></td>
+<td>start betting</td>
+</tr>
+<tr>
+<td>Anywhere</td>
+<td><strong>F6</strong></td>
+<td>pause, or continue</td>
+</tr>
+<tr>
+<td>Anywhere</td>
+<td><strong>Shift+F5</strong></td>
+<td>stop</td>
+</tr>
+<tr>
+<td>Anywhere</td>
+<td><strong>Esc</strong></td>
+<td>closes the bets of one chance</td>
+</tr>
+<tr>
+<td>Builder</td>
+<td><strong>Ctrl+S</strong></td>
+<td>save and use</td>
+</tr>
+<tr>
+<td>Script editor</td>
+<td><strong>Ctrl+S</strong></td>
+<td>save the script</td>
+</tr>
+<tr>
+<td>Script editor</td>
+<td><strong>Ctrl+Space</strong></td>
+<td>complete a name</td>
+</tr>
+<tr>
+<td>Script editor</td>
+<td><strong>Ctrl+F</strong></td>
+<td>find</td>
+</tr>
+<tr>
+<td>Script editor</td>
+<td><strong>Ctrl+/</strong></td>
+<td>comment or uncomment the selected lines</td>
+</tr>
+<tr>
+<td>Script editor</td>
+<td><strong>Alt+Shift+F</strong></td>
+<td>beautify (re-indent) the script</td>
+</tr>
+<tr>
+<td>Script editor</td>
+<td><strong>F1</strong></td>
+<td>help for the name at the cursor</td>
+</tr>
+<tr>
+<td>Script editor</td>
+<td>right-click</td>
+<td>undo, redo, cut, copy, paste, find, complete, comment, beautify, help</td>
+</tr>
+<tr>
+<td>Lua console</td>
+<td><strong>Enter</strong></td>
+<td>run the line</td>
+</tr>
+<tr>
+<td>Lua console</td>
+<td><strong>Up</strong> / <strong>Down</strong></td>
+<td>earlier and later lines</td>
+</tr>
+<tr>
+<td>Console log</td>
+<td><strong>Ctrl+A</strong> / <strong>Ctrl+C</strong></td>
+<td>select all lines / copy the selected lines</td>
+</tr>
+<tr>
+<td>Console log</td>
+<td>right-click</td>
+<td>copy, copy all, select all</td>
+</tr>
+<tr>
+<td>Chances tab</td>
+<td>click a chance</td>
+<td>its bets</td>
+</tr>
+</tbody>
+</table>
+<p>Closing WinLabs asks first when a run is active, or when a script or the builder has changes that are not saved. It then stops the
+run after the bet in flight and saves your settings. When Windows signs out or shuts down, nothing is asked: changes to a script are
+kept as a copy, such as <code>martingale (unsaved).lua</code>, but <strong>unsaved rules in the builder are lost</strong>.</p>
+<h2 id="where-your-data-is-kept">Where your data is kept</h2>
+<p>Everything WinLabs keeps is in <code>%APPDATA%\WinLabs</code> (<strong>Settings</strong>, <strong>Open data folder</strong>). The install folder is replaced on
+every update, so nothing of yours is kept there.</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Settings, and your dashboard setups</td>
+<td><code>settings.json</code>, with the API key encrypted when remembered, and the remote control's token and certificate always encrypted</td>
+</tr>
+<tr>
+<td>Your scripts</td>
+<td><code>Scripts\</code></td>
+</tr>
+<tr>
+<td>Every settled bet</td>
+<td><code>bets.db</code> (SQLite), unless you moved it or turned it off on the Settings page</td>
+</tr>
+<tr>
+<td>Unexpected errors</td>
+<td><code>Logs\errors.log</code>, with the full details (no API key or token); about 1 MB, plus <code>errors.old.log</code></td>
+</tr>
+</tbody>
+</table>
+<!-- part: Lua scripts -->
+<h2 id="getting-started">Getting started</h2>
+<h3 id="a-first-script">A first script</h3>
+<p>A martingale: double the bet after a loss, go back to the starting bet after a win, and give up after 8 losses in a row.</p>
+<pre><code class="language-lua">basebet    = 0.0001   -- your own variable: the starting bet
+chance     = 49.5     -- win chance in percent
+bethigh    = true     -- roll high
+maxlosses  = 8
+
+nextbet = basebet     -- the first bet
+
+function dobet()      -- runs after every bet
+  if win then
+    nextbet = basebet
+  elseif losestreak &gt;= maxlosses then
+    log(&quot;Hit &quot; .. maxlosses .. &quot; losses in a row, stopping.&quot;)
+    stop()
+  else
+    nextbet = nextbet * 2
+  end
+end
+</code></pre>
+<p>Pick <strong>Simulation (offline)</strong> on the <strong>Casino</strong> page and press <strong>Start betting</strong> to watch it run with fake money. Always try a
+new script in the simulator first.</p>
+<h3 id="how-a-script-runs">How a script runs</h3>
+<ol>
+<li><strong>When the run starts</strong>, the script's top-level code runs once: everything outside <code>function dobet()</code>. This is where you
+set the first bet and your own variables. <code>balance</code>, <code>currency</code> and <code>site</code> are already filled in.</li>
+<li>WinLabs <strong>reads the next bet</strong> from <a href="#nextbet"><code>nextbet</code></a>, <a href="#chance"><code>chance</code></a> and <a href="#bethigh"><code>bethigh</code></a> (or the
+<a href="#range-dice">Range Dice</a> values, or for <a href="#limbo">Limbo</a> <code>nextbet</code> and <code>chance</code> alone), checks it and sends it to the casino.</li>
+<li>When the result comes back, WinLabs <strong>updates</strong> the <a href="#session-values">session values</a> and <a href="#lastbet"><code>lastBet</code></a>, then
+<strong>calls <a href="#dobet"><code>dobet()</code></a></strong>.</li>
+<li>Back to step 2, until something <a href="#when-a-run-stops">stops the run</a>.</li>
+</ol>
+<p>Good to know:</p>
+<ul>
+<li><code>dobet()</code> runs <strong>after</strong> every bet, never before the first one, so the first bet is whatever the top-level code set.</li>
+<li>Variables keep their values between bets: Lua globals live for the whole run. Use them for counters and state.</li>
+<li>Anything <code>dobet()</code> does not change stays as it was. A script that only sets <code>nextbet</code> keeps its chance and side.</li>
+<li><strong>Pause</strong> waits for the bet in flight and its <code>dobet()</code>; <strong>Continue</strong> carries on with the script exactly as it was.</li>
+<li>When <code>nextbet</code> is more than the balance, the run <strong>pauses</strong> instead of stopping: nothing is sent and the totals and
+script are kept. Add funds or lower <code>nextbet</code> in the <a href="#the-console">console</a>, then press <strong>Continue</strong>; the balance is
+read again from the casino before the bet is checked again.</li>
+</ul>
+<h2 id="bet-settings">Bet settings</h2>
+<p>Set these in the top-level code for the first bet and in <code>dobet()</code> for the ones after it. WinLabs reads them just before each bet.</p>
+<h3 id="nextbet" class="entry k-variable"><code>nextbet</code> <span class="kind">Variable</span></h3>
+<p class="meta">number · you set · starts at <code>0</code></p>
+<p>The amount of the next bet, rounded to 8 decimals. The run <a href="#when-a-run-stops">stops</a> before a bet below 0 or above <strong>Largest
+single bet allowed</strong>, and when the script never sets <code>nextbet</code>. A bet above the balance pauses it. A bet of exactly 0 is sent as it
+is; whether it is accepted is up to the casino.</p>
+<pre><code class="language-lua">nextbet = nextbet * 2     -- double it
+</code></pre>
+<h3 id="chance" class="entry k-variable"><code>chance</code> <span class="kind">Variable</span></h3>
+<p class="meta">number · you set · starts at <code>49.5</code></p>
+<p>Original Dice: the win chance in percent, 0.01 to 98, rounded to 2 decimals. A value outside that range is moved to the nearest
+end; it does not stop the run. Ignored while <a href="#game"><code>game</code></a> is <code>&quot;range&quot;</code>.</p>
+<p><a href="#limbo">Limbo</a>: sets the target multiplier, which is 99 / <code>chance</code>. Here it can go from 0.0001 to 98 and is not rounded.</p>
+<h3 id="bethigh" class="entry k-variable"><code>bethigh</code> <span class="kind">Variable</span></h3>
+<p class="meta">boolean · you set · starts at <code>true</code></p>
+<p>Original Dice: <code>true</code> bets High (over), <code>false</code> bets Low (under). High wins when the roll lands in the top <em>chance</em>% of 0 to
+99.99, Low when it lands in the bottom <em>chance</em>%: at 49.5% a High bet wins on 50.50 or more. Ignored for <a href="#limbo">Limbo</a>, which has no
+side.</p>
+<pre><code class="language-lua">bethigh = not bethigh     -- switch sides
+</code></pre>
+<h3 id="game" class="entry k-variable"><code>game</code> <span class="kind">Variable</span></h3>
+<p class="meta">string · you set · starts at <code>&quot;dice&quot;</code></p>
+<p>Which game the next bet uses: <code>&quot;dice&quot;</code> (Original Dice), <code>&quot;range&quot;</code> (<a href="#range-dice">Range Dice</a>) or <code>&quot;limbo&quot;</code> (<a href="#limbo">Limbo</a>). It
+is read for every bet, so a script can mix the games its casino has. Any other value stops the run.</p>
+<h3 id="currency" class="entry k-variable"><code>currency</code> <span class="kind">Variable</span></h3>
+<p class="meta">string · you set or read · starts at the coin chosen on the Casino page</p>
+<p>The coin being bet, for example <code>&quot;DOGE&quot;</code>. Set it to another coin's symbol (letters and digits, up to 16; case does not matter)
+to <a href="#switching-coin">switch coin</a> before the next bet.</p>
+<h2 id="session-values">Session values</h2>
+<p>WinLabs updates these after every bet, before it calls <code>dobet()</code>. Setting them changes nothing.</p>
+<h3 id="balance" class="entry k-variable"><code>balance</code> <span class="kind">Variable</span></h3>
+<p class="meta">number · read only · starts at the casino's balance</p>
+<p>The current balance of the coin being bet. On DuckDice it is your main balance, whatever
+<a href="#bet-with-duckdice"><strong>Bet with</strong></a> says.</p>
+<h3 id="win" class="entry k-variable"><code>win</code> <span class="kind">Variable</span></h3>
+<p class="meta">boolean · read only · starts at <code>false</code></p>
+<p><code>true</code> if the last bet won.</p>
+<h3 id="profit" class="entry k-variable"><code>profit</code> <span class="kind">Variable</span></h3>
+<p class="meta">number · read only · starts at <code>0</code></p>
+<p>Session profit, negative when behind. <code>currentprofit</code> is the same value, for DiceBot scripts.</p>
+<pre><code class="language-lua">if profit &gt;= 0.01 then stop() end     -- take-profit inside the script
+</code></pre>
+<h3 id="partialprofit" class="entry k-variable"><code>partialprofit</code> <span class="kind">Variable</span></h3>
+<p class="meta">number · read only · starts at <code>0</code></p>
+<p>Profit since the last <a href="#resetpartialprofit"><code>resetpartialprofit()</code></a>. Useful for &quot;win this much, then start a new cycle&quot;.</p>
+<h3 id="previousbet" class="entry k-variable"><code>previousbet</code> <span class="kind">Variable</span></h3>
+<p class="meta">number · read only · starts at <code>0</code></p>
+<p>The amount of the last bet.</p>
+<h3 id="wagered" class="entry k-variable"><code>wagered</code> <span class="kind">Variable</span></h3>
+<p class="meta">number · read only · starts at <code>0</code></p>
+<p>The total amount bet this session.</p>
+<h3 id="bets" class="entry k-variable"><code>bets</code> <span class="kind">Variable</span></h3>
+<p class="meta">integer · read only · starts at <code>0</code></p>
+<p>The number of bets placed this session.</p>
+<h3 id="wins" class="entry k-variable"><code>wins</code> <span class="kind">Variable</span></h3>
+<p class="meta">integer · read only · starts at <code>0</code></p>
+<p>The number of bets won this session (not in a row; see <a href="#winstreak"><code>winstreak</code></a>).</p>
+<h3 id="losses" class="entry k-variable"><code>losses</code> <span class="kind">Variable</span></h3>
+<p class="meta">integer · read only · starts at <code>0</code></p>
+<p>The number of bets lost this session (not in a row; see <a href="#losestreak"><code>losestreak</code></a>).</p>
+<h3 id="winstreak" class="entry k-variable"><code>winstreak</code> <span class="kind">Variable</span></h3>
+<p class="meta">integer · read only · starts at <code>0</code></p>
+<p>Wins in a row, counting the last bet. 0 after a loss.</p>
+<h3 id="losestreak" class="entry k-variable"><code>losestreak</code> <span class="kind">Variable</span></h3>
+<p class="meta">integer · read only · starts at <code>0</code></p>
+<p>Losses in a row, counting the last bet. 0 after a win.</p>
+<pre><code class="language-lua">if losestreak % 3 == 0 then chance = chance + 5 end
+</code></pre>
+<h2 id="tables">Tables</h2>
+<h3 id="lastbet" class="entry k-table"><code>lastBet</code> <span class="kind">Table</span></h3>
+<p class="meta">read only · after the first bet</p>
+<p>The details of the bet that just settled. <code>lastbet</code> holds the same data with lower-case keys (<code>lastbet.roll</code>, <code>lastbet.win</code>
+...), so use whichever your script already uses. It does not exist until the first result, so reading it in the top-level code
+is an error.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Roll</code></td>
+<td>number</td>
+<td>The roll on the 0 to 99.99 scale. Limbo: the multiplier drawn, the same as <code>Result</code>.</td>
+</tr>
+<tr>
+<td><code>Number</code></td>
+<td>integer</td>
+<td>The raw roll, 0 to 9999 (<code>Roll</code> times 100). Range Dice uses this scale. Limbo: 9900 divided by the multiplier drawn.</td>
+</tr>
+<tr>
+<td><code>Chance</code></td>
+<td>number</td>
+<td>The win chance of the bet, in percent.</td>
+</tr>
+<tr>
+<td><code>Amount</code></td>
+<td>number</td>
+<td>The amount bet.</td>
+</tr>
+<tr>
+<td><code>Profit</code></td>
+<td>number</td>
+<td>What the bet won or lost (negative on a loss).</td>
+</tr>
+<tr>
+<td><code>Win</code></td>
+<td>boolean</td>
+<td><code>true</code> if it won.</td>
+</tr>
+<tr>
+<td><code>High</code></td>
+<td>boolean</td>
+<td>Original Dice: <code>true</code> if it was a High bet. Always <code>false</code> for Limbo.</td>
+</tr>
+<tr>
+<td><code>Payout</code></td>
+<td>number</td>
+<td>The payout multiplier reported by the casino.</td>
+</tr>
+<tr>
+<td><code>Hash</code></td>
+<td>string</td>
+<td>The bet's hash from the casino.</td>
+</tr>
+<tr>
+<td><code>Nonce</code></td>
+<td>number or nil</td>
+<td>The casino's bet nonce (<code>nil</code> when it does not report one; the simulator counts from 1).</td>
+</tr>
+<tr>
+<td><code>Game</code></td>
+<td>string</td>
+<td><code>&quot;dice&quot;</code>, <code>&quot;range&quot;</code> or <code>&quot;limbo&quot;</code>.</td>
+</tr>
+<tr>
+<td><code>RangeLow</code>, <code>RangeHigh</code></td>
+<td>integer</td>
+<td>Range Dice: the bounds of the bet.</td>
+</tr>
+<tr>
+<td><code>RangeIn</code></td>
+<td>boolean</td>
+<td>Range Dice: <code>true</code> if it bet inside the range.</td>
+</tr>
+<tr>
+<td><code>Target</code></td>
+<td>number</td>
+<td>Limbo: the target multiplier of the bet. 0 for the dice games.</td>
+</tr>
+<tr>
+<td><code>Result</code></td>
+<td>number</td>
+<td>Limbo: the multiplier drawn. 0 for the dice games.</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-lua">-- would a High bet at the current chance have won?
+if lastBet.Roll &gt;= site.MaxRoll - chance then log(&quot;high would have won&quot;) end
+</code></pre>
+<h3 id="site" class="entry k-table"><code>site</code> <span class="kind">Table</span></h3>
+<p class="meta">read only</p>
+<p>The casino being played.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Name</code></td>
+<td>string</td>
+<td>The casino's name.</td>
+</tr>
+<tr>
+<td><code>edge</code></td>
+<td>number</td>
+<td>The house edge in percent (1 on DuckDice).</td>
+</tr>
+<tr>
+<td><code>MaxRoll</code></td>
+<td>number</td>
+<td>The top of the roll scale: 100.</td>
+</tr>
+<tr>
+<td><code>MaxRangeNumber</code></td>
+<td>integer</td>
+<td>The highest raw roll: 9999.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="callback">Callback</h2>
+<h3 id="dobet" class="entry k-callback"><code>dobet</code> <span class="kind">Callback</span></h3>
+<p class="meta">you define it · runs after every bet</p>
+<pre><code class="language-lua">function dobet()
+  -- look at win, profit, lastBet ... and set nextbet, chance, bethigh
+end
+</code></pre>
+<p>WinLabs calls it after every settled bet, once the <a href="#session-values">session values</a> and <a href="#lastbet"><code>lastBet</code></a> are up to date.
+A script without one bets the same thing every time. One call may use up to 20 million Lua instructions; more than that stops the
+run as an endless loop (normal scripts use a few thousand).</p>
+<h2 id="functions">Functions</h2>
+<h3 id="log" class="entry k-function"><code>log</code> <span class="kind">Function</span></h3>
+<p class="meta">returns nothing</p>
+<pre><code class="language-lua">log(value)
+</code></pre>
+<p>Writes one value to the <strong>Console</strong> tab, where the newest line is at the bottom, next to the console. The tab follows new lines
+unless you have scrolled up to read. It batches output and keeps the newest 3,000 lines, so logging on every bet is fine.</p>
+<h3 id="print" class="entry k-function"><code>print</code> <span class="kind">Function</span></h3>
+<p class="meta">returns nothing</p>
+<pre><code class="language-lua">print(...)
+</code></pre>
+<p>Like <code>log</code>, but takes several values, separated by tabs. Text with line breaks becomes several lines.</p>
+<h3 id="stop" class="entry k-function"><code>stop</code> <span class="kind">Function</span></h3>
+<p class="meta">returns nothing</p>
+<pre><code class="language-lua">stop()
+</code></pre>
+<p>Ends the run once <code>dobet()</code> returns: no further bet is placed. Code after <code>stop()</code> in the same call still runs, so follow it with
+<code>return</code> if that matters.</p>
+<h3 id="resetpartialprofit" class="entry k-function"><code>resetpartialprofit</code> <span class="kind">Function</span></h3>
+<p class="meta">returns nothing</p>
+<pre><code class="language-lua">resetpartialprofit()
+</code></pre>
+<p>Sets <a href="#partialprofit"><code>partialprofit</code></a> back to 0 and starts counting again from the next bet.</p>
+<h3 id="resetseed" class="entry k-function"><code>resetseed</code> <span class="kind">Function</span></h3>
+<p class="meta">returns nothing</p>
+<pre><code class="language-lua">resetseed([clientseed])
+</code></pre>
+<p>Changes the provably fair seeds of your casino account just before the next bet. Without a client seed it uses a random one. The
+casino starts its nonce again, and the Console tab shows the new client seed and the hash of the new server seed.</p>
+<p>Only <strong>Stake</strong> can do this from WinLabs. On the other casinos and in the simulator the call is ignored and the log says so once. If
+the casino refuses the change, the log says why and the run goes on with the seeds it has.</p>
+<pre><code class="language-lua">if bets % 1000 == 0 then resetseed() end     -- new seeds every 1000 bets
+resetseed(&quot;my own seed&quot;)                     -- with a client seed of your choice
+</code></pre>
+<p>New seeds do not change the odds: every roll is as likely as before.</p>
+<h3 id="ching" class="entry k-function"><code>ching</code> <span class="kind">Function</span></h3>
+<p class="meta">returns nothing</p>
+<pre><code class="language-lua">ching()
+</code></pre>
+<p>Plays the &quot;win&quot; sound. Turn off <strong>Script sounds</strong> on the <strong>Settings</strong> page to mute it.</p>
+<h3 id="alarm" class="entry k-function"><code>alarm</code> <span class="kind">Function</span></h3>
+<p class="meta">returns nothing</p>
+<pre><code class="language-lua">alarm()
+</code></pre>
+<p>Plays the alarm sound. Muted with the same option as <code>ching()</code>.</p>
+<h3 id="rangechance" class="entry k-function"><code>rangechance</code> <span class="kind">Function</span></h3>
+<p class="meta">returns number</p>
+<pre><code class="language-lua">rangechance(low, high [, inside])
+</code></pre>
+<p>The win chance of a Range Dice window, in percent. <code>inside</code> defaults to <code>true</code>. Bounds outside the <a href="#range-rules">range rules</a>
+are an error.</p>
+<pre><code class="language-lua">rangechance(2525, 7474)          --&gt; 49.5
+rangechance(0, 999, false)       --&gt; 90
+</code></pre>
+<h3 id="setrange" class="entry k-function"><code>setrange</code> <span class="kind">Function</span></h3>
+<p class="meta">returns number</p>
+<pre><code class="language-lua">setrange(chance [, inside [, center]])
+</code></pre>
+<p>Sets up a Range Dice bet for a win chance: it sets <a href="#game"><code>game</code></a> to <code>&quot;range&quot;</code> and fills in <a href="#rangelow"><code>rangelow</code></a>,
+<a href="#rangehigh"><code>rangehigh</code></a> and <a href="#rangein"><code>rangein</code></a>. <code>chance</code> is clamped to 0.01-98, <code>inside</code> defaults to <code>true</code>, and <code>center</code>
+(0-9999, default 5000) is where the window sits; it is moved just enough to stay inside 0-9999. Returns the chance actually used.</p>
+<pre><code class="language-lua">setrange(33)              -- 33% inside a window centred on 5000
+setrange(80, false)       -- 80%, winning outside the window
+setrange(10, true, 1000)  -- 10% inside, centred near 1000
+</code></pre>
+<h2 id="range-dice">Range Dice</h2>
+<p>Range Dice bets on a window of the raw 0 to 9999 roll instead of over or under. Set <a href="#game"><code>game</code></a> to <code>&quot;range&quot;</code> to use it for
+the next bet; <code>chance</code> and <code>bethigh</code> are then ignored. <a href="#setrange"><code>setrange()</code></a> is the easy way to set all of this. WolfBet,
+SpinBazz and Stake have no Range Dice; a script that uses it there stops with a message.</p>
+<h3 id="rangelow" class="entry k-variable"><code>rangelow</code> <span class="kind">Variable</span></h3>
+<p class="meta">integer · you set · starts at <code>0</code></p>
+<p>The lower bound of the window, 0 to 9999, included.</p>
+<h3 id="rangehigh" class="entry k-variable"><code>rangehigh</code> <span class="kind">Variable</span></h3>
+<p class="meta">integer · you set · starts at <code>4999</code></p>
+<p>The upper bound of the window, 0 to 9999, included.</p>
+<h3 id="rangein" class="entry k-variable"><code>rangein</code> <span class="kind">Variable</span></h3>
+<p class="meta">boolean · you set · starts at <code>true</code></p>
+<p><code>true</code> wins when the roll lands inside the window, <code>false</code> when it lands outside.</p>
+<h3 id="range-rules">Range rules</h3>
+<p>The win chance is the numbers the bet covers divided by 100, in percent: inside 2525 to 7474 covers 4,950 numbers and wins 49.5%.
+Before each Range Dice bet WinLabs checks that</p>
+<ul>
+<li><code>0 &lt;= rangelow &lt;= rangehigh &lt;= 9999</code>, and</li>
+<li>the win chance is between 0.01% and 98% (above 98% the 1% house edge would push the payout below 1x).</li>
+</ul>
+<p>If not, the run stops with a message saying which.</p>
+<h2 id="limbo">Limbo</h2>
+<p>In Limbo you pick a <strong>target multiplier</strong> and the game draws a multiplier of 1.00x or more. The bet wins when the multiplier drawn
+reaches the target, and a win pays the target: 0.001 on a 2.00x target returns 0.002. There is no High or Low.</p>
+<p>Stake and the simulator have Limbo; a script that uses it on another casino stops with a message.</p>
+<h3 id="target-and-win-chance">Target and win chance</h3>
+<p>WinLabs sets the target through the win chance, as for Dice, so the same strategy can play both games:</p>
+<blockquote>
+<p><strong>target = 99 / chance</strong>, rounded down to two decimals</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Win chance %</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>49.5</td>
+<td>2.00x</td>
+</tr>
+<tr>
+<td>10</td>
+<td>9.90x</td>
+</tr>
+<tr>
+<td>9.9</td>
+<td>10.00x</td>
+</tr>
+<tr>
+<td>5</td>
+<td>19.80x</td>
+</tr>
+<tr>
+<td>0.099</td>
+<td>1000.00x</td>
+</tr>
+</tbody>
+</table>
+<p>To bet a target you have in mind, turn it around: chance = 99 / target. The 99 instead of 100 is the 1% house edge, the same as
+for Dice. Targets go from 1.01x to 1,000,000x. Because the target is rounded, the chance shown for a bet can differ a little
+from the one you set: it is the chance of the target that was bet.</p>
+<h3 id="limbo-in-a-script">Limbo in a script</h3>
+<p>Set <a href="#game"><code>game</code></a> to <code>&quot;limbo&quot;</code> and <a href="#chance"><code>chance</code></a> to 99 / target. <a href="#bethigh"><code>bethigh</code></a> and the Range Dice values are
+ignored. After the bet, <code>lastBet.Target</code> is the target and <code>lastBet.Result</code> the multiplier drawn.</p>
+<pre><code class="language-lua">game    = &quot;limbo&quot;
+target  = 10
+chance  = 99 / target
+nextbet = 0.0001
+
+function dobet()
+  log(&quot;drew &quot; .. lastBet.Result .. &quot;x, needed &quot; .. lastBet.Target .. &quot;x&quot;)
+end
+</code></pre>
+<p>The samples <code>limbo_martingale.lua</code> and <code>dice_limbo_switch.lua</code> are complete <a href="#sample-scripts">scripts</a> to start from.</p>
+<h3 id="limbo-on-the-other-pages">Limbo on the other pages</h3>
+<p>The <a href="#the-chances-tab">Chances tab</a> counts Limbo results too. It turns the multiplier drawn into a roll, 99 / multiplier, so a
+high multiplier is a low roll and a Limbo win counts as a Low win at its chance. The <a href="#the-bet-list">bet list</a> shows that roll.</p>
+<h2 id="running-scripts">Running scripts</h2>
+<h3 id="switching-coin">Switching coin</h3>
+<p>Set <a href="#currency"><code>currency</code></a> to another coin's symbol and the next bet uses that coin:</p>
+<pre><code class="language-lua">if profit &gt;= 1 then currency = &quot;ETH&quot; end
+</code></pre>
+<p>Before that bet WinLabs reads the new coin's balance from the casino and updates <code>balance</code>. <strong>Bet amounts are not converted</strong>:
+a bet of 1 stays a bet of 1 in the new coin, so set <code>nextbet</code> too. The stop-loss and take-profit start counting again from the
+switch.</p>
+<h3 id="the-console">The console</h3>
+<p>While a run is active, the line at the bottom of the <strong>Console</strong> tab runs Lua <strong>inside the running script</strong>: it sees and changes
+the same globals as <code>dobet()</code>. Type a line and press Enter; Up and Down go through earlier lines.</p>
+<pre><code class="language-lua">nextbet = 0.0001            -- the next bet is 0.0001
+chance = 10; bethigh = false
+balance                     -- an expression shows its value: = 99.5
+resetpartialprofit()
+function dobet() nextbet = previousbet * 2 end   -- replace the strategy from the next result on
+stop()                      -- end the run
+</code></pre>
+<ul>
+<li>A line runs <strong>between bets</strong>: before the next bet, never while one is being settled. While the run is
+paused it runs at once, so you can pause, change values and press <strong>Continue</strong>.</li>
+<li>The log shows the line after <code>&gt;</code>, its value after <code>=</code>, and <code>print()</code> output as usual. An error is shown as
+<strong>Console error</strong> and does not stop the run.</li>
+<li>The console has the same <a href="#the-sandbox">sandbox</a> and the same 20 million instruction limit per line as the script.</li>
+<li><code>dobet()</code> runs after every result and may set the same values again: <code>nextbet = 1</code> lasts one bet if <code>dobet()</code> sets <code>nextbet</code>.
+To change a strategy for good, change the variable it reads (<code>basebet = 1</code>) or redefine <code>dobet</code>.</li>
+<li>Changes last until the run ends. They are not saved to the script file.</li>
+</ul>
+<h3 id="when-a-run-stops">When a run stops</h3>
+<p>A run ends when you press <strong>Stop</strong>, or when one of these happens. The <a href="#the-status-line">status line</a> and the Console tab say why.</p>
+<table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>You pressed <strong>Stop on win</strong> or <strong>Stop on loss</strong></td>
+<td>After the next winning or losing bet and its <code>dobet()</code>. A bet already sent when you press it counts. Press the button again to take it back.</td>
+</tr>
+<tr>
+<td>The script called <code>stop()</code></td>
+<td>After the <code>dobet()</code> that called it.</td>
+</tr>
+<tr>
+<td>You called <code>stop()</code> in the <a href="#the-console">console</a></td>
+<td>Before the next bet, or at once while paused.</td>
+</tr>
+<tr>
+<td><code>nextbet</code> is below 0, or the script never sets it</td>
+<td>Before the bet. A bet of exactly 0 is sent.</td>
+</tr>
+<tr>
+<td><code>nextbet</code> is above <strong>Never bet more than</strong></td>
+<td>Before the bet.</td>
+</tr>
+<tr>
+<td>Stop-loss, take-profit or maximum bets reached</td>
+<td>After a bet. These are set on the <a href="#the-limits-page"><strong>Limits</strong> page</a> and apply to every script.</td>
+</tr>
+<tr>
+<td>A bad value</td>
+<td><code>nextbet</code> or <code>chance</code> is not a number, <code>game</code> is not <code>&quot;dice&quot;</code>, <code>&quot;range&quot;</code> or <code>&quot;limbo&quot;</code>, a Range Dice window breaks the <a href="#range-rules">range rules</a>, or <code>currency</code> is not a coin symbol.</td>
+</tr>
+<tr>
+<td>A Lua error</td>
+<td>A mistake while the script runs, such as calling a function that does not exist or reading <code>lastBet</code> before the first bet. The message gives the line.</td>
+</tr>
+<tr>
+<td>An endless loop</td>
+<td>One run of the top-level code or of <code>dobet()</code> used more than 20 million Lua instructions (<code>while true do end</code>).</td>
+</tr>
+<tr>
+<td>A casino error</td>
+<td>The casino refused a bet or could not be reached.</td>
+</tr>
+</tbody>
+</table>
+<p>A bet that has been sent is always settled before the run ends, so no result is lost.</p>
+<h3 id="the-sandbox">The sandbox</h3>
+<p>Scripts run in <a href="https://www.moonsharp.org">MoonSharp</a>, a Lua interpreter with <strong>Lua 5.2</strong> syntax, inside a sandbox:</p>
+<ul>
+<li><strong>Available</strong>: <code>math</code>, <code>string</code>, <code>table</code>, <code>bit32</code>, coroutines, metatables, <code>pcall</code> and <code>error</code>, <code>print</code>, <code>tostring</code>,
+<code>tonumber</code>, <code>type</code>, <code>pairs</code>, <code>ipairs</code>, <code>select</code>, <code>assert</code>, and <code>os.time</code>, <code>os.clock</code> and <code>os.date</code>.</li>
+<li><strong>Not available</strong>: files (<code>io</code>), running programs or other <code>os</code> functions, loading code (<code>require</code>, <code>load</code>, <code>dofile</code>), and the
+network. A script can only read results and set the next bet.</li>
+<li>Numbers are ordinary Lua numbers (double precision). WinLabs rounds <code>nextbet</code> to 8 decimals when it reads it, so tiny
+differences from multiplying do not matter.</li>
+<li><code>math.random</code> is not tied to the dice: the casino decides every roll, so a script can use it freely for its own choices.</li>
+</ul>
+<h2 id="tools">Tools</h2>
+<h3 id="the-editor">The editor</h3>
+<p>The Strategy page's <strong>Programmer</strong> tab edits the scripts in your scripts folder (<code>%APPDATA%\WinLabs\Scripts</code>, which updates never touch).</p>
+<ul>
+<li><strong>Autocomplete</strong>: type two letters or a <code>.</code>, or press <strong>Ctrl+Space</strong>; <strong>Tab</strong> or <strong>Enter</strong> accepts. It knows every name on this
+page, with a short description of each.</li>
+<li><strong>Help</strong>: press <strong>F1</strong> with the cursor on a name such as <code>nextbet</code> or <code>dobet</code> to open its entry in this guide (also on the
+right-click menu). Anywhere else on the page, <strong>F1</strong> or the <strong>Help</strong> button opens the guide at <a href="#getting-started">Lua scripts</a>.</li>
+<li><strong>Syntax check</strong>: 400 ms after you stop typing, a line under the editor says whether the script parses, and the line with the
+problem is marked. Mistakes that only show up while the script runs are reported on the Console tab.</li>
+<li><strong>Open...</strong> opens a <code>.lua</code> file from anywhere (one from outside the scripts folder is copied into it), <strong>Save script</strong> saves,
+and <strong>Save as...</strong> saves under a new name.</li>
+<li>The <a href="#strategy-builder">Strategy builder</a> writes a script with the name you give the strategy. Its own variables are called <code>var_&lt;name&gt;</code> in the Lua, and saving the
+builder again overwrites the file, so save hand-edited copies under another name.</li>
+</ul>
+<h3 id="offline-harness">Offline harness</h3>
+<p><code>tools/lua-harness/run.lua</code> runs a script on any plain Lua 5.2 or newer, without WinLabs:</p>
+<pre><code>lua tools/lua-harness/run.lua src/WinLabs.Desktop/Scripts/martingale.lua 300 1 1000 -v
+</code></pre>
+<p>The arguments are the script, the number of bets, a random seed, the starting balance and <code>-v</code> to print <code>log()</code> output. It
+applies the same rules as WinLabs (the 0.01-98% chance window, Range Dice bounds, 8-decimal bets, <code>partialprofit</code>, <code>stop()</code>) and
+prints one summary line. It does not play Limbo: test Limbo scripts with
+the simulator in WinLabs. It is not MoonSharp, so it will not catch differences that are specific to MoonSharp.</p>
+<h3 id="sample-scripts">Sample scripts</h3>
+<p>WinLabs copies these into your scripts folder at every start, unless a file of that name is already there. Delete one to get the
+shipped version back.</p>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>martingale.lua</code></td>
+<td>Doubles after a loss, back to the base bet after a win; stops after 8 losses in a row.</td>
+</tr>
+<tr>
+<td><code>dalembert.lua</code></td>
+<td>Adds one unit after a loss, removes one after a win (never below the base bet).</td>
+</tr>
+<tr>
+<td><code>flat_with_target.lua</code></td>
+<td>The same bet every time until a profit target; a baseline to compare other strategies with.</td>
+</tr>
+<tr>
+<td><code>progressive.lua</code></td>
+<td>Starts at a 90% chance and 1/100,000 of the balance (at least 0.00001). Each win lowers the chance by up to 5%, never below 10%; each loss raises the bet by up to 5%, to at most 3 times the base bet. Starts over once the partial profit is above 0. It does not stop by itself: its stop-loss, take-profit and maximum-bet stops are switched off at the top of the script.</td>
+</tr>
+<tr>
+<td><code>range_*.lua</code></td>
+<td>Nine Range Dice strategies with a fixed or changing chance (a martingale, a sliding window, a chance ladder, a sine wave ...).</td>
+</tr>
+<tr>
+<td><code>limbo_martingale.lua</code></td>
+<td><a href="#limbo">Limbo</a> at a 2x target; doubles after a loss, back to the base bet after a win, stops after 8 losses in a row.</td>
+</tr>
+<tr>
+<td><code>dice_limbo_switch.lua</code></td>
+<td>A martingale on Dice that, after 6 losses in a row, bets on Limbo at 10x until it hits, then goes back to Dice; stops after 20 Limbo misses in a row.</td>
+</tr>
+</tbody>
+</table>
+<p>Every bet has a negative expected value (about 1% house edge). A betting system changes how wins and losses are spread out,
+not the expectation.</p>
+<!-- part: Strategy builder (no code) -->
+<h2 id="strategy-builder">Strategy builder</h2>
+<p>The Strategy page's <strong>Builder</strong> tab makes a betting strategy out of rules, without writing code. Each rule reads like a sentence:</p>
+<blockquote>
+<p><strong>IF</strong> <em>(something happens)</em> <strong>THEN</strong> <em>(do something)</em></p>
+</blockquote>
+<p>When you press <strong>Save and use</strong>, WinLabs turns the rules into a normal Lua script and selects it on the <strong>Programmer</strong> tab, so
+you can read it, change it by hand, and run it exactly like any other script. To write Lua yourself, see <a href="#getting-started">Lua scripts</a> above.</p>
+<p><img src="images/builder-window.png" alt="The Builder tab" /></p>
+<h3 id="quick-start">Quick start</h3>
+<ol>
+<li>Open the <strong>Strategy</strong> page's <strong>Builder</strong> tab. To start from a ready-made strategy instead of an empty page, pick one in the list at
+the top left and press <strong>Load</strong> (see <a href="#samples">Samples</a>); then change it as you like.</li>
+<li>Under <strong>Start with</strong>, pick the <strong>Game</strong>, then set the <strong>Bet amount</strong>, the <strong>Win chance %</strong> and the <strong>Side</strong>: High (roll over) or
+Low (roll under) for Dice, Inside or Outside for Range Dice, plus the <strong>Range centre</strong> (see
+<a href="#range-dice-in-the-builder">Range Dice in the builder</a>). Limbo has no side: the box shows the <strong>Target</strong> of the chance instead
+(see <a href="#limbo-in-the-builder">Limbo in the builder</a>). These are what the strategy bets before any rule changes them. <strong>Min bet</strong> and <strong>Max bet</strong> (0 = none) keep every bet the rules set
+within limits: after each bet a smaller bet is raised to the minimum and a larger one lowered to the maximum. Choose
+<strong>amount</strong> for a fixed maximum, or <strong>x bet amount</strong> for a multiple of the starting bet (50 x bet amount with a starting bet
+of 0.0001 caps bets at 0.005).</li>
+<li>Press <strong>Add rule</strong>. Pick a trigger after <strong>IF</strong> and an action after <strong>THEN</strong>.</li>
+<li>Add more rules the same way. Drag a rule by the dots at its left, or use the up and down arrows, to change the order;
+<strong>✕</strong> deletes one. <strong>Clear rules</strong>, above the rules, removes them all after asking (the <strong>Start with</strong> values stay) so you can start over.
+The <strong>Help</strong> button at the bottom of the window (or <strong>F1</strong>) opens this guide at the builder.</li>
+<li>Type a <strong>Name</strong> and press <strong>Save and use</strong> (or <strong>Ctrl+S</strong>). If a value is not allowed (for example a win chance of 120), a red message says which rule and why.</li>
+<li>Try it with fake money first. <strong>Simulate...</strong>, at the top right, plays a million bets offline in its
+<a href="#the-simulate-window">own window</a>, even before you save. To watch it bet by bet, pick <strong>Simulation (offline)</strong> on the <strong>Casino</strong>
+page and press <strong>Start betting</strong>. Both use the same maths as the real casinos.</li>
+</ol>
+<h3 id="samples">Samples</h3>
+<p>The list at the top left of the Builder tab (<strong>Pick a prebuilt strategy to see what it does</strong>) holds prebuilt strategies. Pick one to read what it does, then press
+<strong>Load</strong>: it replaces the <strong>Start with</strong> values and the rules (after asking, if there are rules), and nothing is saved until
+<strong>Save and use</strong>. The samples marked <em>both</em> (Dice and Range Dice) or <em>Dice + Limbo</em> switch games with <strong>Set game</strong> and give each rule its game, as in <a href="#rules-for-one-game">Rules for one game</a>. All of them start at a bet of 0.0001, except <strong>Start high, wind down</strong>, which starts at 0.01; none of them beats the house edge, they show how the rules fit together.</p>
+<table>
+<thead>
+<tr>
+<th>Sample</th>
+<th>Game</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Martingale with a loss cap</td>
+<td>Dice</td>
+<td>Doubles after a loss, resets after a win, stops after 8 losses in a row (<a href="#martingale-with-a-loss-cap">example 1</a>).</td>
+</tr>
+<tr>
+<td>Paroli (let wins ride)</td>
+<td>Dice</td>
+<td>Doubles after a win; resets after 3 wins in a row or after any loss.</td>
+</tr>
+<tr>
+<td>D'Alembert</td>
+<td>Dice</td>
+<td>Adds one starting bet after a loss and takes one away after a win, with <strong>Min bet</strong> at the starting bet.</td>
+</tr>
+<tr>
+<td>Switch sides on a cold streak</td>
+<td>Dice</td>
+<td>Raises the bet 50 % after a loss and switches High / Low after every 2 losses in a row; stops after 12.</td>
+</tr>
+<tr>
+<td>Most overdue chance</td>
+<td>Dice</td>
+<td>Bets the most overdue of 10, 25 and 49.5 % after a loss (<a href="#using-the-chances-tab-the-most-overdue-chance">example 5</a>).</td>
+</tr>
+<tr>
+<td>Reach a target, then start again</td>
+<td>Dice</td>
+<td>Martingale that resets each time the partial profit reaches 0.002; stops at a loss of 0.02.</td>
+</tr>
+<tr>
+<td>Start high, wind down</td>
+<td>Dice</td>
+<td>Starts at 0.01 and lowers the bet 10 % after every loss, down to 0.001 (<strong>Min bet</strong>); every 10 bets the win chance drops 5 points, down to 10 %. A win changes nothing; stops at a loss of 0.2.</td>
+</tr>
+<tr>
+<td>Range martingale</td>
+<td>Range Dice</td>
+<td>A 49.5 % range around the middle with a martingale and a cap of 8 losses in a row.</td>
+</tr>
+<tr>
+<td>Widen the range on losing streaks</td>
+<td>Range Dice</td>
+<td>A 0.5 % range that widens after 520 and 840 losses in a row (<a href="#example-widen-the-range-on-long-losing-streaks">the example</a>).</td>
+</tr>
+<tr>
+<td>Follow the last roll</td>
+<td>Range Dice</td>
+<td>A 25 % range that centres on the last roll after a loss and raises the bet 35 %.</td>
+</tr>
+<tr>
+<td>Grow the range, then reset</td>
+<td>Range Dice</td>
+<td>Widens a 10 % range by 1 % after every loss, back to the start on a win or at 50 %.</td>
+</tr>
+<tr>
+<td>Limbo martingale at 2x</td>
+<td>Limbo</td>
+<td>A 2.00x target (49.5 %) with a martingale and a cap of 8 losses in a row.</td>
+</tr>
+<tr>
+<td>Limbo at 10x, slow climb</td>
+<td>Limbo</td>
+<td>A 9.90x target (10 %); raises the bet 12 % after a loss, resets after a win, stops after 40 losses in a row.</td>
+</tr>
+<tr>
+<td>Limbo, lower the target while it misses</td>
+<td>Limbo</td>
+<td>Starts at 19.80x (5 %); every 5 losses in a row add 5 points to the chance, up to 49.5 % (2x), and a win goes back to 5 %. The bet stays the same; stops at a loss of 0.01.</td>
+</tr>
+<tr>
+<td>Dice, then a Limbo shot on a cold streak</td>
+<td>Dice + Limbo</td>
+<td>Martingale on Dice; after 6 losses in a row it bets 8 times the starting bet on Limbo at 10x until a win, then goes back to Dice. Stops after 26 losses in a row.</td>
+</tr>
+<tr>
+<td>Alternate Dice and Limbo</td>
+<td>Dice + Limbo</td>
+<td>Martingale at 49.5 % that moves to the other game after every loss; a win keeps the game and resets the bet. Stops after 10 losses in a row.</td>
+</tr>
+<tr>
+<td>Dice, then Range Dice on a cold streak</td>
+<td>both</td>
+<td>Martingale on Dice that moves to Range Dice after 5 losses in a row and back to Dice on a win.</td>
+</tr>
+<tr>
+<td>Alternate games after every loss</td>
+<td>both</td>
+<td>Martingale that moves to the other game after every loss; a Dice rule with <strong>skip the rules below</strong> stops the Range Dice rule from switching straight back.</td>
+</tr>
+<tr>
+<td>Recover on a wide range</td>
+<td>both</td>
+<td>Flat bets on Dice; after 6 losses in a row an 80 % Range Dice bet at 4 times the stake, then back to Dice on a win.</td>
+</tr>
+<tr>
+<td>Chase the middle on Range Dice</td>
+<td>both</td>
+<td>25 % High on Dice; a roll in 4000-5999 moves it to Range Dice, where every loss centres the range on the last roll.</td>
+</tr>
+<tr>
+<td>Take turns at each target</td>
+<td>both</td>
+<td>Martingale that changes game each time the partial profit reaches 0.001, resetting it.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-parts-of-a-rule">The parts of a rule</h2>
+<p><img src="images/builder-martingale.png" alt="A rule with its parts" /></p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The six dots at the left</td>
+<td>Drag them to move the rule: a coloured line shows where it will land. Dragging the title or summary does the same. Drag near the top or bottom edge of the list to scroll it; press <strong>Esc</strong> to cancel. The new order is not saved until <strong>Save and use</strong>.</td>
+</tr>
+<tr>
+<td>The arrow before <strong>Rule 1, 2, 3 ...</strong></td>
+<td>Collapses the rule to its header, or opens it again; clicking the header does the same. Collapsing changes only the view, not the strategy. If <strong>Save and use</strong> finds a box that is not a number, the rule holding it opens. Loaded rules start collapsed.</td>
+</tr>
+<tr>
+<td><strong>Rule 1, 2, 3 ...</strong></td>
+<td>The rule's number, followed by what the rule says in one line. Rules are checked in this order.</td>
+</tr>
+<tr>
+<td><strong>Any game / Dice / Range Dice / Limbo</strong></td>
+<td>The game the rule belongs to (see <a href="#rules-for-one-game">Rules for one game</a>).</td>
+</tr>
+<tr>
+<td><strong>Enabled</strong></td>
+<td>Untick it to keep a rule in the list without using it. A switched-off rule leaves no trace in the script except a comment.</td>
+</tr>
+<tr>
+<td>The up and down arrows and <strong>✕</strong> in the rule's header</td>
+<td>Move the rule up or down, or delete it.</td>
+</tr>
+<tr>
+<td><strong>IF ...</strong></td>
+<td>The trigger: <em>when</em> the rule fires. Some triggers need a number (for example the 1 in &quot;Every 1 Losses&quot;), a comparison (&quot;at least 5&quot;) or a name.</td>
+</tr>
+<tr>
+<td><strong>THEN ... / AND ...</strong></td>
+<td>The actions: <em>what</em> happens when it fires, run top to bottom. Some actions need a value (for example 100 %).</td>
+</tr>
+<tr>
+<td><strong>+ AND / + OR</strong></td>
+<td>Add another condition to the same rule (see <a href="#several-conditions-and-and-or">below</a>).</td>
+</tr>
+<tr>
+<td><strong>+ Action</strong></td>
+<td>Add another action to the same rule (see <a href="#several-actions">below</a>).</td>
+</tr>
+<tr>
+<td>The dots, the up and down arrows and <strong>✕</strong> on a condition or action</td>
+<td>Move that part inside its rule, by dragging the dots or one step at a time, or remove it. A part cannot be dragged into another rule. They show when a rule has more than one.</td>
+</tr>
+<tr>
+<td><strong>If this rule matches, skip the rules below</strong></td>
+<td>When this rule fires, the rules under it are skipped for that bet.</td>
+</tr>
+<tr>
+<td><strong>Stop the bot if this rule hits a limit</strong></td>
+<td>When one of this rule's actions has to keep a value inside its limits, stop the bot instead of playing on (see <a href="#limits-of-a-rule">Limits of a rule</a>).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-rules-as-a-diagram">The rules as a diagram</h2>
+<p>Press <strong>Diagram</strong> above the rules to see the strategy as a flow, and <strong>List</strong> to go back.</p>
+<p><img src="images/builder-diagram.png" alt="The rules as a diagram" /></p>
+<ul>
+<li>It starts with the bet from <strong>Start with</strong>. After every bet the rules are checked from the top down, and the line on the left goes
+back up for the next bet. <strong>Min bet</strong> and <strong>Max bet</strong> show in the last step.</li>
+<li>Each rule has its conditions on the left. <strong>yes</strong> leads to its actions on the right, <strong>no</strong> down to the next rule.</li>
+<li>After its actions a rule goes on to the next one, unless the diagram says <strong>Skip the rules below</strong> or <strong>The run ends</strong>.</li>
+<li>A rule that is switched off is dimmed and marked <em>not checked</em>.</li>
+</ul>
+<p>The diagram is for reading: click a rule to open it in the list and change it there. It follows the <strong>Start with</strong> values while
+you change them.</p>
+<h2 id="how-the-rules-run">How the rules run</h2>
+<p>After <strong>every bet</strong> the rules are checked from the top to the bottom:</p>
+<ul>
+<li>A rule whose condition is true runs its action. Several rules can run on the same bet; the <strong>lower rule wins</strong> when two of them
+change the same thing (for example two rules that both set the bet amount).</li>
+<li>Tick <strong>If this rule matches, skip the rules below</strong> to stop right there when that rule fires (a &quot;first match wins&quot; list). If the
+rule does not fire, checking carries on with the next one.</li>
+<li>&quot;Increase bet by 100 %&quot; changes the <strong>current</strong> bet: +100 % doubles it, +50 % makes it one and a half times as large.</li>
+<li><strong>Reset bet amount</strong> and <strong>Reset win chance</strong> go back to the starting values from the top of the page.</li>
+<li>After all the rules, the bet is kept within <strong>Min bet</strong> and <strong>Max bet</strong> from <strong>Start with</strong>, if you set them. This happens even
+when a rule skips the rules below it.</li>
+</ul>
+<p>Two kinds of conditions behave differently:</p>
+<ul>
+<li><strong>Event conditions</strong> (Every N, First streak) fire at a moment: when a streak reaches a length.</li>
+<li><strong>State conditions</strong> (Profit, Balance, Variable, the Chance ones ...) are true or false right now, so they fire on <strong>every bet
+while they stay true</strong>. &quot;Profit at least 5 → Increase bet&quot; would keep increasing the bet on each bet once the profit is 5 or
+more. They fit best with actions like <em>Stop the bot</em>, <em>Set win chance</em> or <em>Reset ...</em>.</li>
+</ul>
+<h2 id="conditions-the-if-part">Conditions: the IF part</h2>
+<p>A condition decides <em>when</em> a rule fires. Each entry below gives the condition's name as it appears after <strong>IF</strong>, what it needs,
+and the Lua it becomes (<em>x</em> is your number, <em>op</em> the comparison).</p>
+<p>The comparisons are <strong>above</strong> (<code>&gt;</code>), <strong>at least</strong> (<code>&gt;=</code>), <strong>below</strong> (<code>&lt;</code>), <strong>at most</strong> (<code>&lt;=</code>), <strong>equal to</strong> (<code>==</code>) and
+<strong>not equal to</strong> (<code>~=</code>). An <strong>event</strong> condition fires at a moment (when a streak reaches a length); a <strong>state</strong> condition is true
+or false right now and fires on every bet while it stays true (see <a href="#how-the-rules-run">How the rules run</a>).</p>
+<h3 id="every" class="entry k-condition text"><span class="name">Every</span> <span class="kind">Condition</span></h3>
+<p class="meta">event · Losses or Wins, N of 1 or more · Lua <code>not win and losestreak % N == 0</code> (just <code>not win</code> for N = 1)</p>
+<p>Fires on the N-th, 2N-th, 3N-th ... result of that kind <strong>in a row</strong>. N = 1 means every such result.</p>
+<p><em>Every 1 Losses</em> fires on each loss. <em>Every 3 Wins</em> fires on the 3rd, 6th ... win of a streak.</p>
+<h3 id="first-streak-of" class="entry k-condition text"><span class="name">First streak of</span> <span class="kind">Condition</span></h3>
+<p class="meta">event · Losses or Wins, N of 1 or more · Lua <code>not win and losestreak == N</code></p>
+<p>Fires the moment a streak reaches exactly N, <strong>once</strong> per streak.</p>
+<p><em>First streak of 8 Losses</em> fires on the 8th loss in a row, not on the 9th.</p>
+<h3 id="every-any-result" class="entry k-condition text"><span class="name">Every (any result)</span> <span class="kind">Condition</span></h3>
+<p class="meta">event · N of 1 or more · Lua <code>bets % N == 0</code> (always true for N = 1)</p>
+<p>Fires on every N-th bet of the session, win or lose. <em>Every 10 (any result)</em> fires on bets 10, 20, 30 ...</p>
+<h3 id="total" class="entry k-condition text"><span class="name">Total</span> <span class="kind">Condition</span></h3>
+<p class="meta">state · Losses or Wins, a number of 0 or more · Lua <code>losses op x</code></p>
+<p>The session's total number of wins or losses (not in a row) compared with a number. <em>Total Losses at least 50</em>.</p>
+<h3 id="profit-1" class="entry k-condition text"><span class="name">Profit</span> <span class="kind">Condition</span></h3>
+<p class="meta">state · any number · Lua <code>profit op x</code></p>
+<p>The session profit compared with a number. It is negative when you are behind. <em>Profit at least 0.01</em>.</p>
+<h3 id="partial-profit" class="entry k-condition text"><span class="name">Partial profit</span> <span class="kind">Condition</span></h3>
+<p class="meta">state · any number · Lua <code>partialprofit op x</code></p>
+<p>The profit since the last <a href="#reset-partial-profit">Reset partial profit</a> compared with a number. <em>Partial profit at least 0.002</em>.</p>
+<h3 id="loss" class="entry k-condition text"><span class="name">Loss</span> <span class="kind">Condition</span></h3>
+<p class="meta">state · a number of 0 or more · Lua <code>math.max(-profit, 0) op x</code></p>
+<p>The amount lost so far (0 while you are ahead) compared with a number. <em>Loss at least 0.02</em>.</p>
+<h3 id="balance-1" class="entry k-condition text"><span class="name">Balance</span> <span class="kind">Condition</span></h3>
+<p class="meta">state · a number of 0 or more · Lua <code>balance op x</code></p>
+<p>Your balance compared with a number. <em>Balance below 50</em>.</p>
+<h3 id="bet-amount" class="entry k-condition text"><span class="name">Bet amount</span> <span class="kind">Condition</span></h3>
+<p class="meta">state · a number of 0 or more · Lua <code>nextbet op x</code></p>
+<p>The amount of the next bet, as the rules above have set it so far, compared with a number.
+<em>Bet amount above 0.01</em> with <em>Reset bet amount</em> puts a ceiling on a growing bet.</p>
+<h3 id="win-chance" class="entry k-condition text"><span class="name">Win chance</span> <span class="kind">Condition</span></h3>
+<p class="meta">state · 0.01 to 98 · Lua <code>chance op x</code></p>
+<p>The win chance of the next bet in %, as the rules above have set it so far, compared with a number.
+<em>Win chance below 10</em> with <em>Set bet amount 0.5</em>: bet less while aiming at a rare chance.</p>
+<h3 id="rolled-number" class="entry k-condition text"><span class="name">Rolled number</span> <span class="kind">Condition</span></h3>
+<p class="meta">state · 0 to 99.99 · Lua <code>lastbet.roll op x</code></p>
+<p>The roll of the last bet compared with a number. <em>Rolled number below 5</em>. After a Limbo bet it is the multiplier drawn, so
+<em>Rolled number at least 10</em> is a result of 10x or more.</p>
+<h3 id="variable" class="entry k-condition text"><span class="name">Variable</span> <span class="kind">Condition</span></h3>
+<p class="meta">state · a variable name and any number · Lua <code>var_name op x</code></p>
+<p>One of your own variables compared with a number (see <a href="#variables">Variables</a>). <em>Variable streak at least 5</em>.</p>
+<h3 id="chance-rolls-since-win" class="entry k-condition text"><span class="name">Chance: rolls since win</span> <span class="kind">Condition</span></h3>
+<p class="meta">state · a chance, a side, a number of 0 or more · reads the Chances tab</p>
+<p>The number of rolls since that side of that chance last would have won. <em>Chance 49.5 % High, rolls since win at least 12</em>.</p>
+<h3 id="chance-worst-streak" class="entry k-condition text"><span class="name">Chance: worst streak</span> <span class="kind">Condition</span></h3>
+<p class="meta">state · a chance, a side, a number of 0 or more · reads the Chances tab</p>
+<p>The longest run without a win for that side of that chance so far. <em>Chance 10 % Low, worst streak above 60</em>.</p>
+<h3 id="chance-luck" class="entry k-condition text"><span class="name">Chance: luck %</span> <span class="kind">Condition</span></h3>
+<p class="meta">state · a chance, a side, any number · reads the Chances tab</p>
+<p>The real wins against the expected wins of that side of that chance, in percent. It is false until the odds predict at least
+5 wins. <em>Chance 25 % High, luck at most -30</em>.</p>
+<p>The three <strong>Chance</strong> conditions read the <strong>Chances</strong> tab: for a chance and a side they know what that side would
+have won on <strong>every roll</strong> since the run began, whatever the script bet. High wins when the roll is in the top chance % of the
+0 to 99.99 scale, Low when it is in the bottom chance %. The script keeps these counts itself, so the conditions work even with
+<strong>Track chances</strong> turned off on the Chances tab.</p>
+<h3 id="currency-1" class="entry k-condition text"><span class="name">Currency</span> <span class="kind">Condition</span></h3>
+<p class="meta">state · is or is not, a coin symbol · Lua <code>string.upper(currency) == &quot;ETH&quot;</code></p>
+<p>The coin being bet <strong>is</strong> or <strong>is not</strong> a symbol such as <code>ETH</code> (case ignored). <em>Currency is DOGE</em> with <em>Set currency ETH</em>.</p>
+<h3 id="streak" class="entry k-condition text"><span class="name">Streak</span> <span class="kind">Condition</span></h3>
+<p class="meta">state · Losses or Wins, a comparison and a number · Lua <code>losestreak op x</code></p>
+<p>The current streak of losses (or wins) in a row. Unlike <strong>Every</strong> and <strong>First streak</strong>, it fires on every bet while it holds:
+<em>Loss streak at least 500</em> is true on the 500th loss in a row and on each one after it.</p>
+<h3 id="last-roll-between" class="entry k-condition text"><span class="name">Last roll between</span> <span class="kind">Condition</span></h3>
+<p class="meta">state · is or is not, two whole numbers 0-9999 · Lua <code>lastbet.number &gt;= a and lastbet.number &lt;= b</code></p>
+<p>The last roll, on the 0-9999 scale that ranges use, <strong>is</strong> or <strong>is not</strong> between the two numbers (both included). Works with
+Dice too: 0-9999 is the roll before it is shown as 0-99.99. After a Limbo bet it is 9900 divided by the multiplier drawn.</p>
+<h3 id="left-edge-right-edge" class="entry k-condition text"><span class="name">Left edge / Right edge</span> <span class="kind">Condition</span></h3>
+<p class="meta">state · Range Dice · Lua <code>rangelow op x</code> / <code>rangehigh op x</code></p>
+<p>The low or high end of the range, 0-9999. <em>Left edge below 1000</em> fires once the range has been widened that far.</p>
+<h3 id="range-width" class="entry k-condition text"><span class="name">Range width</span> <span class="kind">Condition</span></h3>
+<p class="meta">state · Range Dice · Lua <code>rangehigh - rangelow + 1 op x</code></p>
+<p>How many of the 10,000 rolls the range covers: 2500 for a 25 % Inside range.</p>
+<h3 id="game-1" class="entry k-condition text"><span class="name">Game</span> <span class="kind">Condition</span></h3>
+<p class="meta">state · is or is not, Dice, Range Dice or Limbo · Lua <code>game == &quot;range&quot;</code></p>
+<p>The game of the next bet <strong>is</strong> or <strong>is not</strong> the one picked: the game from <strong>Start with</strong>, or the last one a
+<a href="#set-game">Set game</a> action chose. <em>Game is Range Dice</em> with <em>Set win chance 10</em> bets a different chance on each game.</p>
+<h2 id="actions-the-then-part">Actions: the THEN part</h2>
+<p>An action says <em>what</em> a rule does when it fires. Each entry gives the action's name as it appears after <strong>THEN</strong>, the value it
+needs, and the Lua it becomes.</p>
+<h3 id="set-win-chance" class="entry k-action text"><span class="name">Set win chance</span> <span class="kind">Action</span></h3>
+<p class="meta">0.01 to 98 % · Lua <code>chance = x</code></p>
+<p>Bets at that win chance from now on.</p>
+<h3 id="increase-win-chance" class="entry k-action text"><span class="name">Increase win chance</span> <span class="kind">Action</span></h3>
+<p class="meta">a number of points above 0, with a lowest and a highest chance · Lua <code>chance_step(x, min, max)</code></p>
+<p>Adds points to the current win chance: 5 points take 49.5 % to 54.5 %. The result is rounded to 0.01 and kept between <strong>min</strong> and
+<strong>max</strong> (0.01 to 98 at first); reaching past one of them counts as a <a href="#limits-of-a-rule">limit</a>. With Range Dice the range is resized
+around its centre.</p>
+<p><em>Every 5 Losses</em> with <em>Increase win chance 5 points, max 49.5 %</em> bets safer the longer a streak lasts.</p>
+<h3 id="decrease-win-chance" class="entry k-action text"><span class="name">Decrease win chance</span> <span class="kind">Action</span></h3>
+<p class="meta">a number of points above 0, with a lowest and a highest chance · Lua <code>chance_step(-x, min, max)</code></p>
+<p>Takes points from the current win chance: 5 points take 49.5 % to 44.5 %. <strong>min</strong> and <strong>max</strong> work as for
+<a href="#increase-win-chance">Increase win chance</a>.</p>
+<h3 id="increase-bet-amount" class="entry k-action text"><span class="name">Increase bet amount</span> <span class="kind">Action</span></h3>
+<p class="meta">a percent above 0 · Lua <code>nextbet = nextbet * (1 + x/100)</code></p>
+<p>Makes the current bet <em>x</em> % larger: 100 % doubles it, 50 % makes it one and a half times as large.</p>
+<h3 id="decrease-bet-amount" class="entry k-action text"><span class="name">Decrease bet amount</span> <span class="kind">Action</span></h3>
+<p class="meta">a percent between 0 and 100 · Lua <code>nextbet = nextbet * (1 - x/100)</code></p>
+<p>Makes the current bet <em>x</em> % smaller.</p>
+<h3 id="set-bet-amount" class="entry k-action text"><span class="name">Set bet amount</span> <span class="kind">Action</span></h3>
+<p class="meta">an amount above 0 · Lua <code>nextbet = x</code></p>
+<p>Sets the bet to a fixed amount.</p>
+<h3 id="reset-bet-amount" class="entry k-action text"><span class="name">Reset bet amount</span> <span class="kind">Action</span></h3>
+<p class="meta">no value · Lua <code>nextbet = basebet</code></p>
+<p>Goes back to the starting bet from the top of the page. Nothing resets the bet by itself.</p>
+<h3 id="reset-win-chance" class="entry k-action text"><span class="name">Reset win chance</span> <span class="kind">Action</span></h3>
+<p class="meta">no value · Lua <code>chance = basechance</code></p>
+<p>Goes back to the starting win chance from the top of the page.</p>
+<h3 id="switch-high-low" class="entry k-action text"><span class="name">Switch high / low</span> <span class="kind">Action</span></h3>
+<p class="meta">no value · Lua <code>bethigh = not bethigh</code></p>
+<p>Flips the side you bet on. With Range Dice it is called <strong>Switch inside / outside</strong>, and <strong>Switch side</strong> when a rule can change
+the game. With Range Dice the range stays where it is, so the chance flips: 25 % Inside becomes 75 % Outside.</p>
+<h3 id="bet-high" class="entry k-action text"><span class="name">Bet High</span> <span class="kind">Action</span></h3>
+<p class="meta">no value · Lua <code>bethigh = true</code></p>
+<p>Bets High (roll over) from now on. With Range Dice it is called <strong>Bet inside</strong>: win when the roll lands in the range. When a
+rule can change the game it is called <strong>Bet High / inside</strong>.</p>
+<h3 id="bet-low" class="entry k-action text"><span class="name">Bet Low</span> <span class="kind">Action</span></h3>
+<p class="meta">no value · Lua <code>bethigh = false</code></p>
+<p>Bets Low (roll under) from now on. With Range Dice it is called <strong>Bet outside</strong>: win when the roll lands out of the range. When a
+rule can change the game it is called <strong>Bet Low / outside</strong>.</p>
+<h3 id="set-variable" class="entry k-action text"><span class="name">Set variable</span> <span class="kind">Action</span></h3>
+<p class="meta">a variable name and a number · Lua <code>var_name = x</code></p>
+<p>Gives your variable a value (see <a href="#variables">Variables</a>).</p>
+<h3 id="add-to-variable" class="entry k-action text"><span class="name">Add to variable</span> <span class="kind">Action</span></h3>
+<p class="meta">a variable name and a number · Lua <code>var_name = var_name + x</code></p>
+<p>Adds to your variable; a negative number subtracts.</p>
+<h3 id="bet-most-overdue-of" class="entry k-action text"><span class="name">Bet most overdue of</span> <span class="kind">Action</span></h3>
+<p class="meta">a list of up to 12 chances · Lua <code>ladder_pick({&quot;10&quot;, &quot;25&quot;, &quot;49.5&quot;})</code></p>
+<p>From a list of chances such as <code>10, 25, 49.5</code>, bets the chance and side that has gone longest without a win compared with how
+long its chance averages. See <a href="#using-the-chances-tab-the-most-overdue-chance">example 5</a>.</p>
+<h3 id="reset-partial-profit" class="entry k-action text"><span class="name">Reset partial profit</span> <span class="kind">Action</span></h3>
+<p class="meta">no value · Lua <code>resetpartialprofit()</code></p>
+<p>Sets the partial profit back to 0. It counts from the next bet; the session profit and the totals are untouched.</p>
+<h3 id="set-currency" class="entry k-action text"><span class="name">Set currency</span> <span class="kind">Action</span></h3>
+<p class="meta">a coin symbol · Lua <code>currency = &quot;ETH&quot;</code></p>
+<p>Bets that coin (for example <code>ETH</code>) from the next bet on. The balance is read again from the site; bet amounts are <strong>not</strong>
+converted, so reset or set the bet amount too.</p>
+<h3 id="add-to-bet-amount" class="entry k-action text"><span class="name">Add to bet amount</span> <span class="kind">Action</span></h3>
+<p class="meta">an amount, negative to deduct · Lua <code>nextbet = nextbet + x</code></p>
+<p>Adds a fixed amount to the current bet, or deducts it when negative. A deduction that would take the bet to 0 or below is not
+made (with <strong>Min bet</strong> set, the bet goes to <strong>Min bet</strong> instead), and counts as a <a href="#limits-of-a-rule">limit</a>.</p>
+<h3 id="move-left-edge-by-move-right-edge-by" class="entry k-action text"><span class="name">Move left edge by / Move right edge by</span> <span class="kind">Action</span></h3>
+<p class="meta">Range Dice · a whole number, negative moves down · Lua <code>range_shift(-42, 0)</code> / <code>range_shift(0, 42)</code></p>
+<p>Moves one end of the range. <em>Move left edge by -42</em> and <em>Move right edge by 42</em> widen it by 84 rolls; the chance follows.
+An end is kept inside 0-9999, and the range inside 0.01-98 %; either counts as a <a href="#limits-of-a-rule">limit</a>.</p>
+<h3 id="set-left-edge-set-right-edge" class="entry k-action text"><span class="name">Set left edge / Set right edge</span> <span class="kind">Action</span></h3>
+<p class="meta">Range Dice · a whole number 0-9999 · Lua <code>range_edges(1000, nil)</code> / <code>range_edges(nil, 1999)</code></p>
+<p>Puts one end of the range on that roll.</p>
+<h3 id="reset-range" class="entry k-action text"><span class="name">Reset range</span> <span class="kind">Action</span></h3>
+<p class="meta">Range Dice · no value · Lua <code>range_edges(baselow, basehigh)</code></p>
+<p>Goes back to the range the strategy started with (<strong>Win chance %</strong> around <strong>Range centre</strong>).</p>
+<h3 id="centre-range-on-centre-range-on-last-roll" class="entry k-action text"><span class="name">Centre range on / Centre range on last roll</span> <span class="kind">Action</span></h3>
+<p class="meta">Range Dice · a whole number 0-9999, or nothing · Lua <code>range_move(2500)</code> / <code>range_move(lastbet.number)</code></p>
+<p>Moves the range, keeping its width, so it is centred on that roll or on the last one. Near 0 or 9999 it is moved just enough
+to stay inside the rolls.</p>
+<h3 id="set-game" class="entry k-action text"><span class="name">Set game</span> <span class="kind">Action</span></h3>
+<p class="meta">Dice, Range Dice or Limbo · Lua <code>game = &quot;range&quot;</code></p>
+<p>Bets that game from the next bet on. The win chance and the side carry over: High becomes inside the range, Low outside, and
+back again. Limbo ignores the side and bets the target of the chance. Pick a game your casino has. See
+<a href="#range-dice-in-the-builder">Range Dice in the builder</a> and <a href="#limbo-in-the-builder">Limbo in the builder</a>.</p>
+<h3 id="stop-the-bot" class="entry k-action text"><span class="name">Stop the bot</span> <span class="kind">Action</span></h3>
+<p class="meta">no value · Lua <code>log(...)</code>, <code>stop()</code>, <code>return</code></p>
+<p>Ends the run, and the log says which rule stopped it. It must be the last action of its rule.</p>
+<h2 id="several-conditions-and-and-or">Several conditions: AND and OR</h2>
+<p>A rule can have more than one condition, like &quot;if x <strong>and</strong> y <strong>or</strong> z then ...&quot;. Press <strong>+ AND</strong> or <strong>+ OR</strong> under a rule to
+add a part; each part has its own trigger. Drag a part by the dots at its left, or use the up and
+down arrows next to it, to move it inside the rule; <strong>✕</strong> removes it. The part at the top is shown after <strong>IF</strong>.</p>
+<p><strong>AND and OR stay where they are when a part moves</strong>: swapping the two parts of &quot;x OR y&quot; gives &quot;y OR x&quot;. In a rule that mixes AND
+and OR the meaning can still change, because other parts now stand on each side of them (&quot;x AND y OR z&quot; with z moved to the top
+is &quot;z AND x OR y&quot;), so read the one-line summary in the rule's header after a move.</p>
+<p><img src="images/builder-andor.png" alt="AND, OR and &quot;skip the rules below&quot;" /></p>
+<p>In the picture:</p>
+<ul>
+<li>Rule 1 fires on the <strong>third loss in a row AND</strong> only if the <strong>balance is above 50</strong>. It sets the win chance to 80 %, and
+because <strong>skip the rules below</strong> is ticked, rule 2 is not even looked at on that bet.</li>
+<li>Rule 2 fires after <strong>every win OR</strong> when the <strong>rolled number is below 5</strong>, and puts the win chance back.</li>
+</ul>
+<p><strong>AND binds tighter than OR</strong>, as in most programming languages: &quot;x OR y AND z&quot; means &quot;x OR (y AND z)&quot;. There are no brackets to
+change that. If you need a different grouping, split it into several rules, or edit the Lua. A rule can have up to 8 extra
+conditions.</p>
+<h2 id="several-actions">Several actions</h2>
+<p>One rule can do several things when it fires: press <strong>+ Action</strong> under it. The first action is shown after <strong>THEN</strong>, the others
+after <strong>AND</strong>, and they run <strong>top to bottom</strong>, so the order matters: <em>Set bet amount 4</em> then <em>Increase bet amount 100 %</em> bets 8,
+the other way round bets 4. Drag an action by the dots at its left, or use the up and down arrows next to it, to change the order, and <strong>✕</strong> to remove it. A rule can have up to
+8 extra actions. <strong>Stop the bot</strong> ends the rule, so it must be the last action.</p>
+<h2 id="variables">Variables</h2>
+<p>A <strong>variable</strong> is a number you name yourself. It starts at <strong>0</strong> when the run starts and keeps its value for the whole run. Use
+<strong>Set variable</strong> and <strong>Add to variable</strong> to change it and the <strong>Variable</strong> condition to look at it. Names may contain letters,
+digits and <code>_</code>, must not start with a digit, and are at most 32 characters; capital letters matter (<code>Streak</code> and <code>streak</code> are
+different variables).</p>
+<p>Variables are how you count things the builder has no condition for. In the generated Lua a variable called <code>streak</code> is
+<code>var_streak</code>, so it can never clash with the script's own names (<code>win</code>, <code>chance</code>, <code>nextbet</code> ...).</p>
+<h2 id="examples">Examples</h2>
+<p>All of these are real: you can rebuild them in a minute, and the Lua shown is what the builder writes. (The first comment lines
+of the file, which hold the rules so the builder can reopen them, are left out here.)</p>
+<blockquote>
+<p><strong>A word of caution.</strong> Every bet has a built-in house edge (1 % at the supported casinos). No set of rules changes the odds
+of a single roll, and a streak of losses does not make a win &quot;due&quot;. Rules like these change <strong>how much you risk and how fast</strong>,
+not whether the casino has the edge. Use the simulator, and bet only what you can lose.</p>
+</blockquote>
+<h3 id="martingale-with-a-loss-cap">1. Martingale with a loss cap</h3>
+<p>Double the bet after every loss, go back to the starting bet after a win, and stop after 8 losses in a row so one bad streak
+cannot grow without limit.</p>
+<p><img src="images/builder-martingale.png" alt="Martingale with a loss cap" /></p>
+<pre><code class="language-lua">basebet    = 0.0001
+basechance = 49.5
+bethigh    = true
+
+nextbet = basebet
+chance  = basechance
+
+function dobet()
+  -- 1. On Every 1 losses &gt; increase bet by 100%
+  if not win then
+    nextbet = nextbet * 2
+  end
+  -- 2. On Every 1 wins &gt; reset bet amount
+  if win then
+    nextbet = basebet
+  end
+  -- 3. On First streak of 8 losses &gt; stop the bot
+  if not win and losestreak == 8 then
+    log(&quot;On First streak of 8 losses &gt; stop the bot&quot;)
+    stop()
+    return
+  end
+end
+</code></pre>
+<p>Why it is written this way: rule 3 uses <strong>First streak of 8</strong>, which fires once when the streak reaches 8, right after rule 1 has
+doubled the bet for that loss. At the starting bet of 0.0001 the 8th loss means the last bet was 0.0128.</p>
+<h3 id="take-profit-and-stop-loss">2. Take profit and stop loss</h3>
+<p>Stop when the session is 0.01 ahead, or when 0.02 has been lost.</p>
+<p><img src="images/builder-limits.png" alt="Take profit and stop loss" /></p>
+<p>These are <em>state</em> conditions, so they are checked after every bet and the run ends the first time one is true. (The <strong>Limits</strong>
+page has <em>Safety limits</em> that do the same thing for every strategy; a rule is useful when you want the limit to be part
+of this one strategy, or to combine it with other conditions.)</p>
+<h3 id="cool-down-with-and-or-and-skip-the-rules-below">3. Cool-down with AND, OR and &quot;skip the rules below&quot;</h3>
+<p>After 3 losses in a row, if the balance is still above 50, bet at a safer 80 % win chance. Go back to the starting chance after
+a win, or after a very low roll.</p>
+<p><img src="images/builder-andor.png" alt="AND, OR and skip the rules below" /></p>
+<pre><code class="language-lua">function dobet()
+  -- 1. On First streak of 3 losses and Balance above 50 &gt; set win chance 80% (skips the rules below)
+  if (not win and losestreak == 3) and (balance &gt; 50) then
+    chance = 80
+    return
+  end
+  -- 2. On Every 1 wins or Rolled number below 5 &gt; reset win chance
+  if (win) or (lastbet.roll &lt; 5) then
+    chance = basechance
+  end
+end
+</code></pre>
+<p>Each part of a rule is wrapped in brackets in the Lua, and <strong>skip the rules below</strong> becomes a <code>return</code> after the rule's actions.</p>
+<h3 id="your-own-counter-with-a-variable">4. Your own counter with a variable</h3>
+<p>Count the losses in a row with a variable of your own, and raise the bet by 50 % on every loss once there are 5 or more.</p>
+<p><img src="images/builder-variables.png" alt="A counter with a variable" /></p>
+<pre><code class="language-lua">-- your variables, all start at 0
+var_streak = 0
+
+function dobet()
+  -- 1. On Every 1 losses &gt; add 1 to variable streak
+  if not win then
+    var_streak = var_streak + 1
+  end
+  -- 2. On Every 1 wins &gt; set variable streak to 0
+  if win then
+    var_streak = 0
+  end
+  -- 3. On Variable streak at least 5 &gt; increase bet by 50%
+  if var_streak &gt;= 5 then
+    nextbet = nextbet * 1.5
+  end
+end
+</code></pre>
+<p>The same idea works for anything you want to count: bets since the last win, wins since a rule last fired, a &quot;danger level&quot;
+that two different rules raise and lower.</p>
+<h3 id="using-the-chances-tab-the-most-overdue-chance">5. Using the Chances tab: the most overdue chance</h3>
+<p>After every loss, switch to the chance and side that has gone longest without a win compared with its own average, out of
+<code>10, 25, 49.5</code>. Go back to the starting chance after a win. As a safety net, stop if High at 49.5 % has gone 12 rolls without a win.</p>
+<p><img src="images/builder-chances.png" alt="The most overdue chance" /></p>
+<p>How the <strong>overdue</strong> score works: for each chance and side, the number of rolls since it last would have won is multiplied by
+its chance, so a rare chance is not picked only because it is naturally rare. Remember that rolls are independent: &quot;overdue&quot;
+is a way of choosing, not a prediction.</p>
+<p>Because these rules read the Chances tab, the chances they use (10, 25, 49.5) are counted from the <strong>first roll of the run</strong>,
+for both sides, up to 30 different chances in one strategy.</p>
+<h3 id="reach-a-target-then-start-again-partial-profit">6. Reach a target, then start again (partial profit)</h3>
+<p>Double after every loss as in example 1, but each time the profit since the last reset reaches 0.002, go back to the starting
+bet and start counting again.</p>
+<p><img src="images/builder-partial.png" alt="Reach a target, then start again" /></p>
+<p>Rules 2 and 3 have the same condition on purpose: rule 2 resets the bet, rule 3 resets the <strong>partial profit</strong> counter (the
+session profit and the totals are untouched). The reset counts from the next bet.</p>
+<h2 id="range-dice-in-the-builder">Range Dice in the builder</h2>
+<p>Set <strong>Game</strong> under <strong>Start with</strong> to <strong>Range Dice</strong> to bet a range instead of High or Low. The side is now <strong>Inside</strong> (win when
+the roll lands in the range) or <strong>Outside</strong>. The starting range wins the <strong>Win chance %</strong> and is centred on <strong>Range centre</strong>
+(0-9999, 5000 = the middle): 25 % Inside around 5000 bets In <code>3750-6249</code>; 25 % Outside bets Out <code>1250-8749</code>, which wins on the
+25 % of rolls outside that window.</p>
+<p>From then on the <strong>range ends are what the strategy keeps</strong>, and the chance follows them:</p>
+<ul>
+<li>The <a href="#move-left-edge-by-move-right-edge-by">range actions</a> move, set, centre or reset the ends. The chance becomes what the new
+range wins, so moving the ends apart makes an Inside bet more likely to win.</li>
+<li><strong>Set</strong>, <strong>Increase</strong>, <strong>Decrease</strong> and <strong>Reset win chance</strong> resize the range to the new chance <strong>around its current centre</strong>.</li>
+<li><strong>Switch inside / outside</strong>, <strong>Bet inside</strong> and <strong>Bet outside</strong> keep the range and flip which side wins, so the chance flips too:
+25 % Inside becomes 75 % Outside on the same numbers.</li>
+<li>The <a href="#left-edge-right-edge">range conditions</a> read the ends and the width; <strong>Win chance</strong> reads the chance the range wins.</li>
+<li>The <strong>Chance</strong> conditions still read the Chances tab, which counts High and Low of each chance.</li>
+<li>The side is one setting for Dice and Range Dice (<code>bethigh</code>): High is inside, Low is outside. A <a href="#set-game">Set game</a> action changes the
+game during the run and keeps the chance and side: switching to Range Dice builds a range for the current chance around the
+current centre. The range actions do nothing while another game is bet. The <a href="#game">Game</a> condition checks which game is being
+bet. Once a rule can change the game, the side actions show both names, such as <strong>Bet High / inside</strong>.</li>
+<li><strong>Bet most overdue of</strong> picks a High or Low side, so it works only in a rule that runs on Dice alone. The range conditions and
+actions, the other way round, work only in a rule that runs on Range Dice alone (see below).</li>
+</ul>
+<h2 id="limbo-in-the-builder">Limbo in the builder</h2>
+<p>Pick <strong>Limbo</strong> as the <strong>Game</strong> under <strong>Start with</strong>. The <strong>Side</strong> box makes way for <strong>Target</strong>, the multiplier that the win chance
+bets: 49.5 % shows 2.00x, 10 % shows 9.90x. For a given target, type 99 divided by it as the chance (9.9 for 10x). How the game
+works is under <a href="#limbo">Limbo</a>.</p>
+<ul>
+<li>The <strong>win chance</strong> conditions and actions work as for Dice and move the target: a lower chance is a higher target. The rules
+keep the chance between 0.01 and 98 %, so targets go from 1.01x to 9,900x.</li>
+<li><strong>Bet High</strong>, <strong>Bet Low</strong> and <strong>Switch high / low</strong> change nothing on a Limbo bet, only on a later Dice or Range Dice bet.</li>
+<li><strong>Bet most overdue of</strong> and the range conditions and actions are not offered in a Limbo rule.</li>
+<li><a href="#rolled-number">Rolled number</a> reads the multiplier drawn: <em>Rolled number at least 100</em> fires after a result of 100x or more.</li>
+<li><a href="#set-game">Set game</a> moves between Limbo and the other games and keeps the chance. To bet another chance on the new game, add
+<strong>Set win chance</strong> to the same rule.</li>
+</ul>
+<p>Five <a href="#samples">samples</a> use Limbo, two of them together with Dice.</p>
+<h3 id="rules-for-one-game">Rules for one game</h3>
+<p>Every rule has a game box in its header: <strong>Any game</strong>, <strong>Dice</strong>, <strong>Range Dice</strong> or <strong>Limbo</strong>. A rule for one game is checked only while
+that game is bet (the game as set so far, so a <strong>Set game</strong> in a rule above counts); <strong>Any game</strong> rules are always checked.</p>
+<p>The conditions and actions a rule offers follow the games it can run on: its own game, narrowed to the games the strategy bets.</p>
+<table>
+<thead>
+<tr>
+<th>The rule runs on</th>
+<th>It offers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dice alone</td>
+<td>the Dice lists: <strong>Bet High</strong>, <strong>Bet Low</strong>, <strong>Bet most overdue of</strong> ...</td>
+</tr>
+<tr>
+<td>Range Dice alone</td>
+<td>the Range Dice lists: <strong>Bet inside</strong>, <strong>Bet outside</strong>, the range conditions and actions</td>
+</tr>
+<tr>
+<td>Limbo alone</td>
+<td>what Dice offers, without <strong>Bet most overdue of</strong></td>
+</tr>
+<tr>
+<td>more than one game</td>
+<td>only what suits them all; no range actions, no <strong>Bet most overdue of</strong>. With Range Dice among them, both side names (<strong>Bet High / inside</strong>)</td>
+</tr>
+</tbody>
+</table>
+<p>So in a strategy that bets one game only, <strong>Any game</strong> simply means that game; set a rule's game only when the strategy can
+switch games. A rule for a game the strategy never bets is refused when you press <strong>Save and use</strong>.</p>
+<h3 id="limits-of-a-rule">Limits of a rule</h3>
+<p>An action sometimes asks for something that cannot be bet: a range end below 0 or above 9999, a range that would win less than
+0.01 % or more than 98 %, a win chance past the <strong>min</strong> or <strong>max</strong> of <strong>Increase</strong> / <strong>Decrease win chance</strong>, a bet of 0 or less
+(<strong>Add to bet amount</strong> with a negative number), or a bet past <strong>Min bet</strong> / <strong>Max
+bet</strong>. Normally the nearest allowed value is used and the bot plays on. Only a rule that changes the bet answers for <strong>Min bet</strong>
+/ <strong>Max bet</strong>: a bet another rule pushed past them is not its limit. Tick <strong>Stop the bot if this rule hits a limit</strong> on a rule to
+stop instead, with a line in the log saying which rule it was.</p>
+<h3 id="example-widen-the-range-on-long-losing-streaks">Example: widen the range on long losing streaks</h3>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>IF</th>
+<th>THEN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Every 1 Wins</td>
+<td>Reset range, and Reset bet amount</td>
+</tr>
+<tr>
+<td>2</td>
+<td>First streak of 520 Losses</td>
+<td>Move left edge by -42, Move right edge by 42, Increase bet amount 200 %</td>
+</tr>
+<tr>
+<td>3</td>
+<td>First streak of 840 Losses</td>
+<td>Move left edge by -84, Move right edge by 84, Increase bet amount 200 %</td>
+</tr>
+</tbody>
+</table>
+<p>With <strong>Range Dice</strong>, a small chance such as 0.5 % and <strong>Inside</strong>, the range grows each time the streak gets longer and goes back
+to its starting size on a win. Tick <strong>Stop the bot if this rule hits a limit</strong> on rules 2 and 3 to stop rather than keep a range
+end at 0 or 9999.</p>
+<h2 id="saving-loading-and-editing-the-lua">Saving, loading and editing the Lua</h2>
+<ul>
+<li><strong>Save and use</strong> writes the Lua to a script with the strategy's <strong>Name</strong> in your scripts folder and selects it on the Strategy
+page; without a name it is <code>Builder.lua</code>. Pressing it again overwrites that script, so keep a copy under another name if you edit
+it by hand. To make a variation, change the <strong>Name</strong> before you save: the old script stays as it was.</li>
+<li>WinLabs asks before the builder replaces a script it did not load its rules from.</li>
+<li>If you leave the <strong>Builder</strong> tab with changes that are not saved yet, WinLabs asks first: <strong>Save and use</strong> saves them and
+goes on (if a value is not allowed, you stay on the page and the red message says why), <strong>Don't save</strong> goes on and keeps
+them in the builder without changing the script (you are not asked again until the next change), and <strong>Cancel</strong> stays.
+During a run, when <strong>Save and use</strong> is off, the choice is <strong>Leave unsaved</strong> or <strong>Stay</strong>. A builder popped out into its own
+window stays open whatever page you pick, so nothing is asked then.</li>
+<li>Selecting a script the builder wrote, on the <strong>Programmer</strong> tab, shows its rules on the Builder tab. If the builder has
+changes that are not saved yet, WinLabs asks first: <strong>Load the rules</strong> replaces them, <strong>Keep my changes</strong> leaves the builder
+as it is.</li>
+<li>If a script's rules cannot be opened (made with a newer WinLabs, or a value this version no longer allows), the Builder
+page says why in red and starts empty, so <strong>Save and use</strong> cannot quietly write other rules over that script.</li>
+<li>If the Lua of a builder script was changed by hand after the builder wrote it, the Builder tab shows the rules it was made
+from and says in red that <strong>Save and use</strong> replaces those changes. (Scripts written by older versions of WinLabs cannot
+tell, so they are not flagged.)</li>
+<li>The rules are stored in a comment at the top of the script. Whenever you select it in the list of the Programmer tab, the
+Builder tab shows its rules again.</li>
+<li><strong>Save to file...</strong> and <strong>Open file...</strong> keep a strategy in a separate <code>.dbstrategy</code> file (readable JSON) that you can back up
+or send to someone. Opening one fills the Builder tab; press <strong>Save and use</strong> to turn it into a script.</li>
+<li>Files made with an older version always open; new options simply start switched off.</li>
+<li>The generated Lua is an ordinary script. Open the <strong>Programmer</strong> tab to read it, and see <a href="#getting-started">Lua scripts</a> above for
+everything you can add by hand. If you change it there, remember the Builder will overwrite those changes the next time you save.</li>
+</ul>
+<h2 id="limits-and-good-habits">Limits and good habits</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rules per strategy</td>
+<td>up to 200</td>
+</tr>
+<tr>
+<td>Extra conditions (AND / OR) per rule</td>
+<td>up to 8</td>
+</tr>
+<tr>
+<td>Different chances used by the Chance conditions</td>
+<td>up to 30; a <strong>Bet most overdue</strong> list has up to 12</td>
+</tr>
+<tr>
+<td>Win chance</td>
+<td>0.01 to 98</td>
+</tr>
+<tr>
+<td>Variable names</td>
+<td>letters, digits, <code>_</code>; up to 32; not starting with a digit</td>
+</tr>
+</tbody>
+</table>
+<p>Good habits:</p>
+<ul>
+<li><strong>Simulate it first</strong> (<a href="#the-simulate-window">The Simulate window</a>), over many bets and <a href="#many-runs">many runs</a>, and look at the worst run, the
+largest drawdown and the longest losing streak, not only at the profit.</li>
+<li><strong>Always add a stop</strong>: a <em>Stop the bot</em> rule, or the safety limits on the Limits page. A rule that raises the bet can grow it
+very quickly.</li>
+<li><strong>Mind the order</strong>: the lower rule wins when two rules change the same thing, so put the general rules first and the
+exceptions below them.</li>
+<li><strong>Prefer &quot;First streak of N&quot; for a one-time action</strong> and &quot;Every N&quot; for a repeating one.</li>
+<li>Name variables for what they count (<code>streak</code>, <code>since_reset</code>).</li>
+</ul>
+<p>What the builder cannot do (use the Lua editor for these; <a href="#getting-started">Lua scripts</a> has the details): compare one variable with another, or group
+conditions with brackets.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>&quot;Rule 3: the win chance must be between 0.01 and 98.&quot;</strong> A value is outside its allowed range. The message names the rule
+(and the condition or action inside it, when it is not the first). Fix it and press <strong>Save and use</strong> again.</p>
+<p><strong>My rule fires on every bet.</strong> It is probably a <em>state</em> condition (Profit, Balance, Variable, a Chance condition ...), which is
+true on every bet while it stays true. Use <strong>First streak</strong> or an <strong>Every N</strong> event instead, or add a second condition that turns
+it off, or reset what it looks at (a variable, the partial profit) with another rule.</p>
+<p><strong>The bet keeps growing even after a win.</strong> Add a rule <em>Every 1 Wins → Reset bet amount</em>. Nothing resets the bet by itself.</p>
+<p><strong>The Builder tab is empty after I selected a script.</strong> Only scripts made by the Builder carry their rules. Any other script
+is just Lua, and the Builder tab keeps whatever it showed before.</p>
+<p><strong>The &quot;Save and use&quot; button is greyed out.</strong> It is disabled while a run is active, because it would replace the script that is
+running. Stop the run first.</p>
+<p><strong>The run stopped by itself.</strong> The <a href="#the-status-line">status line</a> says why, and the Console tab keeps it: a <em>Stop the bot</em> rule writes which rule stopped it, and the safety limits on the
+Limits page write their own reason.</p>
+<p><strong>Start betting does nothing but show a red line.</strong> The line, above the run buttons, says what is missing: an API key, a number on the
+Limits page, or a mistake in the script. Put it right and start again.</p>
+<p><strong>The Console tab says &quot;Error: ...&quot; or WinLabs closed on an error.</strong> The full details of every unexpected error are written to
+<code>Logs\errors.log</code> in the data folder (<strong>Settings</strong> page, <strong>Open data folder</strong>), without your API key. Send that file along when
+you report the problem.</p>
+</main>
+</div>
+<script>
+(function () {
+  var filter = document.getElementById('filter');
+  var nav = document.querySelector('.side .nav');
+  var none = document.querySelector('.side .none');
+  var groups = [].slice.call(nav.querySelectorAll('li.group'));
+  var parts = [].slice.call(nav.querySelectorAll('li.part'));
+  var pinned = {};   // groups the reader opened by hand stay open while they scroll elsewhere
+
+  function body(g) { return g.querySelector(':scope > ul'); }
+  function setOpen(g, open) {
+    var ul = body(g), tw = g.querySelector('.tw');
+    if (!ul) return;
+    ul.hidden = !open;
+    tw.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  groups.forEach(function (g) {
+    var tw = g.querySelector('.tw');
+    if (!tw) return;
+    setOpen(g, false);
+    tw.addEventListener('click', function () {
+      var open = body(g).hidden;
+      setOpen(g, open);
+      if (open) pinned[g.querySelector('a').hash] = true; else delete pinned[g.querySelector('a').hash];
+    });
+  });
+
+  function apply() {
+    var q = filter.value.trim().toLowerCase(), total = 0;
+    groups.forEach(function (g) {
+      var head = g.querySelector('.g a'), headHit = !q || head.textContent.toLowerCase().indexOf(q) >= 0, has = false;
+      [].forEach.call(g.querySelectorAll('ul li'), function (li) {
+        var show = !q || headHit || li.textContent.toLowerCase().indexOf(q) >= 0;
+        li.hidden = !show;
+        if (show) { has = true; if (q) total++; }
+      });
+      g.hidden = !!q && !headHit && !has;
+      if (!g.hidden && q) total++;
+      if (q) setOpen(g, has); else setOpen(g, !!pinned[head.hash] || g === active);
+    });
+    parts.forEach(function (p) {
+      var any = false;
+      for (var n = p.nextElementSibling; n && !n.classList.contains('part'); n = n.nextElementSibling) if (!n.hidden) any = true;
+      p.hidden = !any;
+    });
+    none.hidden = !q || total > 0;
+  }
+  filter.addEventListener('input', apply);
+  filter.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { filter.value = ''; apply(); filter.blur(); }
+    if (e.key === 'Enter') {
+      var first = [].filter.call(nav.querySelectorAll('a'), function (a) { return a.offsetParent; })[0];
+      if (first) location.hash = first.getAttribute('href');
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement !== filter) { e.preventDefault(); filter.focus(); }
+  });
+
+  // mark the section being read, and unfold its group
+  var links = {};
+  [].forEach.call(nav.querySelectorAll('a[href^="#"]'), function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var heads = [].slice.call(document.querySelectorAll('main h2[id], main h3[id]'));
+  var current = null, active = null;
+  function spy() {
+    var at = null;
+    for (var i = 0; i < heads.length && heads[i].getBoundingClientRect().top <= 100; i++) at = heads[i];
+    var link = at && links[at.id];
+    if (link === current) return;
+    if (current) current.classList.remove('on');
+    current = link;
+    var g = current && current.closest('li.group');
+    if (g !== active && !filter.value.trim()) {
+      if (active && !pinned[active.querySelector('a').hash]) setOpen(active, false);
+      if (g) setOpen(g, true);
+    }
+    active = g;
+    if (current) { current.classList.add('on'); current.scrollIntoView({ block: 'nearest' }); }
+  }
+  addEventListener('scroll', spy, { passive: true });
+  spy();
+})();</script>
+</body>
+</html>

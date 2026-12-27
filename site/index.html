@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WinLabs | The strategy lab for dice betting</title>
+<meta name="description" content="WinLabs is a Windows app to build dice betting strategies with a no-code rule builder or Lua, test them in an offline simulator, and run them on DuckDice, WolfBet, SpinBazz or Stake with safety limits.">
+<meta name="theme-color" content="#04101a">
+<meta property="og:title" content="WinLabs | The strategy lab for dice betting">
+<meta property="og:description" content="Build rules without code or write them in Lua, test offline, then run with safety limits. See every chance, every streak, every bet.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/app-dashboard.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2337c8d2'/%3E%3Cstop offset='1' stop-color='%2300d1ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M6 21l6-7 5 4 9-11' fill='none' stroke='%23031016' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+<noscript><style>.rv { opacity: 1; transform: none; }</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="promo">
+  <b>New:</b> play a strategy up to 1,000 times offline and see how often it ends ahead, and how often it goes broke.
+  <a href="../docs/help.html#many-runs">Read how →</a>
+</div>
+
+<header class="nav">
+  <div class="container nav-in">
+    <a class="logo" href="#top" aria-label="WinLabs home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#37c8d2"/><stop offset="1" stop-color="#00d1ff"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg)"/><path d="M6 21l6-7 5 4 9-11" fill="none" stroke="#031016" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      WinLabs
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="#product">Product</a>
+      <a href="#how">How it works</a>
+      <a href="#casinos">Casinos</a>
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="../docs/help.html">Docs</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../docs/help.html">Read the docs</a>
+      <a class="btn btn-primary" href="#install" data-download>Get started</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= hero ================= -->
+<section class="hero" id="top">
+  <div class="container">
+    <span class="badge"><i>NEW</i> A session dashboard you arrange yourself</span>
+    <h1>The <span class="grad">strategy lab</span> for dice betting</h1>
+    <p class="lead">Build rules without code or write them in Lua. Test them offline in a simulator, then run them on DuckDice, WolfBet, SpinBazz or Stake with safety limits. See every chance, every streak, every bet.</p>
+    <div class="cta">
+      <a class="btn btn-primary btn-lg" href="#install" data-download>Get started</a>
+      <a class="btn btn-ghost btn-lg" href="#tour">See the tour</a>
+    </div>
+    <ul class="checks">
+      <li>Windows desktop app</li>
+      <li>Offline simulator included</li>
+      <li>Your keys stay on your PC</li>
+    </ul>
+    <div class="hero-shot rv">
+      <div class="frame">
+        <div class="frame-bar"><span></span><span></span><span></span><em>WinLabs · Dashboard</em></div>
+        <img src="images/app-dashboard.png" width="1360" height="821" alt="The WinLabs Session page, Dashboard tab: charts of profit, expected profit, bet size, drawdown, win rate and streaks, with summary cards on top.">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= stats ================= -->
+<div class="stats">
+  <div class="container">
+    <p class="stats-head">Everything you need to design a strategy</p>
+    <div class="stat-grid rv">
+      <div class="stat"><b data-count="22">22</b><span>conditions to react to</span></div>
+      <div class="stat"><b data-count="26">26</b><span>actions to take</span></div>
+      <div class="stat"><b data-count="5">5</b><span>places to bet: the simulator and four casinos</span></div>
+      <div class="stat"><b data-count="0.01" data-decimals="2" data-suffix="%">0.01%</b><span>smallest chance you can track</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= builder ================= -->
+<section id="product">
+  <div class="container split">
+    <div class="copy rv">
+      <span class="eyebrow">Strategy Builder</span>
+      <h2>Rules that read like sentences</h2>
+      <p>Describe what should happen and WinLabs writes the script for you. Every rule is an <b>IF ... THEN ...</b> you can read at a glance, and the Lua it produces is yours to keep.</p>
+      <ul class="feature-list">
+        <li><span class="ic">IF</span><div><h4>Streaks, profit, balance, rolls</h4><p>React to a streak of losses, the session profit, your balance, the number last rolled, the coin you are betting, or your own counters.</p></div></li>
+        <li><span class="ic">&amp;|</span><div><h4>AND and OR in one rule</h4><p>"After 3 losses <i>and</i> a balance above 50 ..." Combine as many parts as you need, up to eight.</p></div></li>
+        <li><span class="ic">x=</span><div><h4>Variables of your own</h4><p>Count anything: losses since a reset, wins since a rule fired, a risk level that two rules raise and lower.</p></div></li>
+        <li><span class="ic">1st</span><div><h4>First match wins</h4><p>Turn on one switch and the rules below a match are skipped for that bet.</p></div></li>
+        <li><span class="ic">[ ]</span><div><h4>Dice, Range Dice and Limbo</h4><p>Pick the game to start with, switch games from a rule, and give each rule its game. On Range Dice, move the range's ends, widen it on a losing streak or centre it on the last roll, and the win chance follows.</p></div></li>
+        <li><span class="ic">!</span><div><h4>Limits you choose</h4><p>When a rule asks for a bet or range that cannot be placed, WinLabs keeps the nearest allowed value and plays on, or stops the bot if you ticked that rule's limit box.</p></div></li>
+      </ul>
+      <div class="row-btns">
+        <a class="btn btn-primary" href="../docs/help.html#strategy-builder">Read the builder guide</a>
+        <a class="btn btn-ghost" href="#tour">See it in the tour</a>
+      </div>
+    </div>
+    <div class="rv">
+      <div class="frame">
+        <div class="frame-bar"><span></span><span></span><span></span><em>WinLabs · Builder</em></div>
+        <img src="images/builder-andor.png" width="1112" height="820" loading="lazy" alt="Two builder rules: one with an AND condition and 'skip the rules below' switched on, one with an OR condition.">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= steps ================= -->
+<section class="alt" id="how">
+  <div class="container">
+    <div class="sec-head rv">
+      <span class="eyebrow">How it works</span>
+      <h2>From idea to a running strategy in 3 steps</h2>
+      <p>No code required, and no real money until you decide.</p>
+    </div>
+    <div class="steps rv">
+      <div class="step">
+        <h3>Build your strategy</h3>
+        <p>Make it with the rule builder, write it in the Lua editor, or start from one of the samples that come with the app.</p>
+        <ul>
+          <li><b>Two ways to write</b>Rules for speed, Lua for full control. The builder writes real Lua you can open and change.</li>
+          <li><b>Samples included</b>Martingale, D'Alembert, range strategies and more to learn from.</li>
+        </ul>
+      </div>
+      <div class="step">
+        <h3>Test it offline</h3>
+        <p>The simulator uses the same maths as the real casinos, with fake money. Press Simulate to play thousands or millions of bets at full speed.</p>
+        <ul>
+          <li><b>A dashboard and a bet list</b>Profit, drawdown, streaks, every roll, every result.</li>
+          <li><b>Chances analytics</b>See how each chance does on both sides, so you know what your strategy is up against.</li>
+        </ul>
+      </div>
+      <div class="step">
+        <h3>Run it with limits</h3>
+        <p>Connect a casino with your API key, set your limits once, and start. Pause or stop at any moment.</p>
+        <ul>
+          <li><b>Safety limits</b>Stop loss, take profit, largest bet, maximum number of bets.</li>
+          <li><b>No surprises</b>Before real money, WinLabs shows the strategy, its first bet and your limits, and warns you if there is no stop loss.</li>
+          <li><b>Always in control</b>Pause and continue, switch coin, or stop. A bet that is already sent is always settled first.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= simulate ================= -->
+<section id="simulate">
+  <div class="container split">
+    <div class="copy rv">
+      <span class="eyebrow">Simulate</span>
+      <h2>See the long run before you bet</h2>
+      <p>A strategy can look good for a hundred bets and fall apart over ten thousand. Press Simulate and WinLabs plays it offline at full speed, in a window of its own.</p>
+      <ul class="feature-list">
+        <li><span class="ic">▶</span><div><h4>Rules or Lua, saved or not</h4><p>It takes the strategy as it is on screen. Change a number, press Start again and compare.</p></div></li>
+        <li><span class="ic">∑</span><div><h4>The numbers that hurt</h4><p>Largest drawdown, longest losing streak, luck against the odds and the profit curve, over up to 100 million bets.</p></div></li>
+        <li><span class="ic">≈</span><div><h4>One run, or a thousand</h4><p>Play the strategy up to 1,000 times, each with its own luck: how many runs end ahead, how many go broke, and the best, middle and worst result.</p></div></li>
+        <li><span class="ic">#</span><div><h4>Rolls you can check</h4><p>A single simulation shows the seeds its rolls came from, and can save its bets as a CSV file.</p></div></li>
+      </ul>
+      <div class="row-btns"><a class="btn btn-ghost" href="../docs/help.html#the-simulate-window">Read about Simulate</a></div>
+      <p class="note">In the picture, a martingale without a cap: more than half of the runs end ahead, and still the average run loses.</p>
+    </div>
+    <div class="rv">
+      <div class="frame">
+        <div class="frame-bar"><span></span><span></span><span></span><em>WinLabs · Simulate</em></div>
+        <img src="images/app-simulate-runs.png" width="1100" height="780" loading="lazy" alt="The Simulate window after 1,000 runs of a martingale: how many ended ahead and went broke, the best, middle and worst profit, and a bar chart of the runs by profit.">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= casinos ================= -->
+<section class="alt" id="casinos">
+  <div class="container">
+    <div class="sec-head rv">
+      <span class="eyebrow">Casinos</span>
+      <h2>Bet where you already play</h2>
+      <p>Connect your own account with an API key. A strategy runs on every casino that has its game.</p>
+    </div>
+    <div class="cards-3 five rv">
+      <div class="card">
+        <div class="card-top"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-sim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#37c8d2"/><stop offset="1" stop-color="#00d1ff"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-sim)"/><path d="M6 21l6-7 5 4 9-11" fill="none" stroke="#031016" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tag">Always available</span></div>
+        <h3>Offline simulator</h3>
+        <p>Fake money, real maths. No account, no key, no network.</p>
+        <ul><li>Same 1% edge as the real thing</li><li>Dice, Range Dice and Limbo</li><li>Perfect for testing a new idea</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-top"><img src="images/casinos/duckdice.svg" width="43" height="44" loading="lazy" alt=""><span class="tag">Live</span></div>
+        <h3>DuckDice</h3>
+        <p>Real bets through the official Bot API with your own key.</p>
+        <ul><li>Original Dice and Range Dice</li><li>Your coins and balances, loaded live</li><li>Bet your main balance, a wagering bonus or a TLE</li><li>The casino's own nonce on every bet</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="initial" aria-hidden="true">W</span><span class="tag warn">Start small</span></div>
+        <h3>WolfBet</h3>
+        <p>Real Dice bets through the WolfBet API with your API token.</p>
+        <ul><li>Original Dice (Range Dice is not offered by the API)</li><li>Waits out the site's rate limit for you</li><li>Place a very small test bet first</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-top"><img src="images/casinos/spinbazz.svg" width="44" height="44" loading="lazy" alt=""><span class="tag warn">New · start small</span></div>
+        <h3>SpinBazz</h3>
+        <p>Real Speed Dice bets in euros or dollars through the SpinBazz dice API.</p>
+        <ul><li>Dice, over and under</li><li>Bets in whole cents, in your account's currency</li><li>Ask SpinBazz support to switch the API on first</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-top"><img src="images/casinos/stake.svg" width="89" height="44" loading="lazy" alt=""><span class="tag warn">New · start small</span></div>
+        <h3>Stake</h3>
+        <p>Real Dice and Limbo bets with your account's API token.</p>
+        <ul><li>Dice and Limbo, up to a 9,900x target in the rule builder</li><li>Change your seeds from a Lua script</li><li>Stake has no published bot API: WinLabs uses the site's own web API, which can change</li></ul>
+      </div>
+    </div>
+    <p class="note" style="text-align:center">WinLabs is an independent tool. It is not affiliated with, endorsed by or sponsored by DuckDice, WolfBet, SpinBazz or Stake; their names and logos belong to their owners.</p>
+  </div>
+</section>
+
+<!-- ================= chances ================= -->
+<section>
+  <div class="container split flip">
+    <div class="rv">
+      <div class="frame">
+        <div class="frame-bar"><span></span><span></span><span></span><em>WinLabs · Chances</em></div>
+        <img src="images/app-chances.png" width="1360" height="821" loading="lazy" alt="The Chances tab: a ladder of win chances, each with a strip of the latest rolls for High and Low and columns for the rolls since a win.">
+      </div>
+    </div>
+    <div class="copy rv">
+      <span class="eyebrow">Chances analytics</span>
+      <h2>See what every chance would have done</h2>
+      <p>Every roll is checked against a ladder of chances on both sides, whatever your script bet. You see which chances ran hot, which ran cold, and how long the dry spells really are.</p>
+      <ul class="feature-list">
+        <li><span class="ic">H/L</span><div><h4>High and Low side by side</h4><p>A strip of the latest rolls for each chance, with a block wherever High or Low would have won.</p></div></li>
+        <li><span class="ic">⏱</span><div><h4>Since, worst and average streak</h4><p>Rolls since the last win, the longest dry spell, and the average one.</p></div></li>
+      </ul>
+      <div class="row-btns"><a class="btn btn-ghost" href="../docs/help.html#using-the-chances-tab-the-most-overdue-chance">Use it in your rules</a></div>
+      <p class="note">Rolls are independent: a long dry spell does not make a win more likely. The tab shows you what happened, not what comes next.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= lua ================= -->
+<section class="alt">
+  <div class="container split">
+    <div class="copy rv">
+      <span class="eyebrow">Lua scripting</span>
+      <h2>Prefer code? Write Lua</h2>
+      <p>A full editor with syntax colours, autocomplete and a live error check. The builder's output is plain Lua too, so you can start with rules and finish by hand.</p>
+      <ul class="feature-list">
+        <li><span class="ic">{ }</span><div><h4>A real editor</h4><p>Syntax colouring, autocomplete for the whole script API, find, comment toggle and one-key beautify. Pop it out into its own window to edit beside the charts.</p></div></li>
+        <li><span class="ic">✓</span><div><h4>Errors before you bet</h4><p>Syntax errors are marked on the line as you type, before a single bet is placed.</p></div></li>
+        <li><span class="ic">🔒</span><div><h4>A safe sandbox</h4><p>Scripts can read results and set the next bet. They cannot touch your files or the network.</p></div></li>
+      </ul>
+      <div class="row-btns"><a class="btn btn-ghost" href="../docs/help.html">Read the Lua guide</a></div>
+    </div>
+    <div class="rv">
+      <div class="code">
+        <div class="code-top"><span>martingale.lua</span><span>Lua</span></div>
+<pre><span class="c-cm">-- Double after every loss, back to the base bet after a win.</span>
+<span class="c-api">basebet</span>    = <span class="c-num">0.0001</span>
+<span class="c-api">chance</span>     = <span class="c-num">49.5</span>
+<span class="c-api">bethigh</span>    = <span class="c-lit">true</span>
+maxlosses  = <span class="c-num">8</span>
+
+<span class="c-api">nextbet</span> = basebet
+
+<span class="c-kw">function</span> <span class="c-api">dobet</span>()
+  <span class="c-kw">if</span> <span class="c-api">win</span> <span class="c-kw">then</span>
+    <span class="c-api">nextbet</span> = basebet
+  <span class="c-kw">else</span>
+    <span class="c-kw">if</span> <span class="c-api">losestreak</span> &gt;= maxlosses <span class="c-kw">then</span>
+      <span class="c-api">stop</span>()
+      <span class="c-kw">return</span>
+    <span class="c-kw">end</span>
+    <span class="c-api">nextbet</span> = <span class="c-api">nextbet</span> * <span class="c-num">2</span>
+  <span class="c-kw">end</span>
+<span class="c-kw">end</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= tour ================= -->
+<section id="tour">
+  <div class="container">
+    <div class="sec-head rv">
+      <span class="eyebrow">Product tour</span>
+      <h2>Everything in one window</h2>
+      <p>Dark or light, at the text size you like, with the numbers that matter always in view.</p>
+    </div>
+    <div class="tour rv">
+      <div class="tabs" role="tablist" aria-label="Product tour">
+        <button class="tab" role="tab" id="t-builder" aria-selected="true" aria-controls="p-builder">Builder</button>
+        <button class="tab" role="tab" id="t-strategy" aria-selected="false" tabindex="-1" aria-controls="p-strategy">Strategy</button>
+        <button class="tab" role="tab" id="t-simulate" aria-selected="false" tabindex="-1" aria-controls="p-simulate">Simulate</button>
+        <button class="tab" role="tab" id="t-dashboard" aria-selected="false" tabindex="-1" aria-controls="p-dashboard">Dashboard</button>
+        <button class="tab" role="tab" id="t-chances" aria-selected="false" tabindex="-1" aria-controls="p-chances">Chances</button>
+        <button class="tab" role="tab" id="t-chart" aria-selected="false" tabindex="-1" aria-controls="p-chart">Chart</button>
+        <button class="tab" role="tab" id="t-bets" aria-selected="false" tabindex="-1" aria-controls="p-bets">Bets</button>
+        <button class="tab" role="tab" id="t-stats" aria-selected="false" tabindex="-1" aria-controls="p-stats">Stats</button>
+      </div>
+
+      <div class="tour-panel on" role="tabpanel" id="p-builder" aria-labelledby="t-builder">
+        <div class="frame"><div class="frame-bar"><span></span><span></span><span></span><em>WinLabs · Builder</em></div>
+          <img src="images/app-builder.png" width="1344" height="1147" loading="lazy" alt="The Builder page with a martingale strategy made of three rules, a box for the strategy's name, and Simulate, Pop out, Open file, Save to file and Save and use buttons."></div>
+        <p class="tour-cap">Three rules make a martingale with a loss cap: double after a loss, reset after a win, stop after eight losses in a row. Press Pop out to edit the rules in their own window while the Session page stays in view.</p>
+      </div>
+      <div class="tour-panel" role="tabpanel" id="p-strategy" aria-labelledby="t-strategy">
+        <div class="frame"><div class="frame-bar"><span></span><span></span><span></span><em>WinLabs · Strategy</em></div>
+          <img src="images/app-strategy.png" width="1360" height="821" loading="lazy" alt="The Strategy page: a Lua editor with syntax colours, a 'Syntax OK' status, and Open, Save script, Save as and Pop out buttons."></div>
+        <p class="tour-cap">The Lua editor, with colours, autocomplete, a live syntax check and a right-click menu. Open a script from anywhere, save a copy under a new name, or pop the editor out into its own window. Scripts made by the builder open here too. This one is the D'Alembert sample.</p>
+      </div>
+      <div class="tour-panel" role="tabpanel" id="p-simulate" aria-labelledby="t-simulate">
+        <div class="frame"><div class="frame-bar"><span></span><span></span><span></span><em>WinLabs · Simulate</em></div>
+          <img src="images/app-simulate.png" width="1100" height="780" loading="lazy" alt="The Simulate window after 20,000 bets: settings and seeds on the left; progress, profit and luck numbers and the profit curve on the right."></div>
+        <p class="tour-cap">One simulation in detail: 20,000 bets in moments, with the profit curve, the largest drawdown, the streaks, and the seeds the rolls came from.</p>
+      </div>
+      <div class="tour-panel" role="tabpanel" id="p-dashboard" aria-labelledby="t-dashboard">
+        <div class="frame"><div class="frame-bar"><span></span><span></span><span></span><em>WinLabs · Dashboard</em></div>
+          <img src="images/app-dashboard.png" width="1360" height="821" loading="lazy" alt="The Session page's Dashboard tab with charts of profit, expected profit, bet size, drawdown, win rate and streaks."></div>
+        <p class="tour-cap">Nine charts of the session, from profit against the odds to the spread of the rolls. Pick the ones you want, drag them into place, change their size and save the layout under a name.</p>
+      </div>
+      <div class="tour-panel" role="tabpanel" id="p-chances" aria-labelledby="t-chances">
+        <div class="frame"><div class="frame-bar"><span></span><span></span><span></span><em>WinLabs · Chances</em></div>
+          <img src="images/app-chances.png" width="1360" height="821" loading="lazy" alt="The Session page's Chances tab with High and Low columns for each chance."></div>
+        <p class="tour-cap">Edit the list of chances at the top of the tab, from 0.01% to 98%, and watch both sides of every one.</p>
+      </div>
+      <div class="tour-panel" role="tabpanel" id="p-chart" aria-labelledby="t-chart">
+        <div class="frame"><div class="frame-bar"><span></span><span></span><span></span><em>WinLabs · Chart</em></div>
+          <img src="images/app-chart.png" width="1360" height="821" loading="lazy" alt="The Session page's Overview tab showing all charts: the session profit curve, the bet size chart and the combined chart."></div>
+        <p class="tour-cap">Session profit after every bet, the size of each bet, and a combined chart with drawdown, expected profit and streaks on the same axis. Hover for exact values.</p>
+      </div>
+      <div class="tour-panel" role="tabpanel" id="p-bets" aria-labelledby="t-bets">
+        <div class="frame"><div class="frame-bar"><span></span><span></span><span></span><em>WinLabs · Bets</em></div>
+          <img src="images/app-bets.png" width="1360" height="821" loading="lazy" alt="The Session page's Overview tab showing the bets only: every bet with chance, multiplier, roll, nonce, amount and profit, wins in green and losses in red."></div>
+        <p class="tour-cap">Every bet with its side, chance, multiplier, roll, nonce, amount and profit. Wins in green, losses in red.</p>
+      </div>
+      <div class="tour-panel" role="tabpanel" id="p-stats" aria-labelledby="t-stats">
+        <div class="frame"><div class="frame-bar"><span></span><span></span><span></span><em>WinLabs · Stats</em></div>
+          <img src="images/app-stats.png" width="1360" height="821" loading="lazy" alt="The Session page's Stats tab: cards for luck, return, drawdown and speed, rings for the win rate and the games, and every number in groups."></div>
+        <p class="tour-cap">Every number of the session: luck against the odds, highest and lowest profit, the largest drawdown, average and longest streaks, bet sizes and speed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= features ================= -->
+<section class="alt" id="features">
+  <div class="container">
+    <div class="sec-head rv">
+      <span class="eyebrow">Features</span>
+      <h2>Powerful features, built in</h2>
+      <p>The tools you need to test an idea properly and run it with care.</p>
+    </div>
+    <div class="grid-6 rv">
+      <div class="feat"><div class="ic">🛡</div><h3>Safety limits</h3><p>Stop loss, take profit, largest single bet and a maximum number of bets, each with its own switch. A run says why it ended on every page.</p></div>
+      <div class="feat"><div class="ic">⏯</div><h3>Pause, continue, switch coin</h3><p>Hold the run between bets and carry on later, or change coin from the status panel without stopping. Nothing is lost, and Stop still works while paused.</p></div>
+      <div class="feat"><div class="ic">📈</div><h3>Live charts and stats</h3><p>A dashboard of nine charts you arrange yourself, trend lines on the cards at the top of every page, and a stats tab with luck, drawdown and every streak.</p></div>
+      <div class="feat"><div class="ic">🧾</div><h3>Full bet history</h3><p>Chance, multiplier, roll and the casino's own nonce for every bet, so you can check any result.</p></div>
+      <div class="feat"><div class="ic">🔑</div><h3>Private by design</h3><p>No account and no cloud. Your API key stays on your PC and is only stored, encrypted, if you tick the box.</p></div>
+      <div class="feat"><div class="ic">⬆</div><h3>Installer with updates</h3><p>A per-user installer with no administrator rights, and updates from inside the app.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= promises ================= -->
+<section>
+  <div class="container">
+    <div class="sec-head rv">
+      <span class="eyebrow">Straight talk</span>
+      <h2>What WinLabs is, and is not</h2>
+      <p>Betting always has a house edge. A good tool makes that visible instead of hiding it.</p>
+    </div>
+    <div class="two-col rv">
+      <div class="box yes">
+        <h3>What it does</h3>
+        <ul>
+          <li><b>Shows you the variance.</b> Test a strategy for thousands of bets before you risk a cent.</li>
+          <li><b>Keeps you inside your limits.</b> Stop loss, take profit and bet caps on every run.</li>
+          <li><b>Stays out of the way.</b> It runs on your PC and only talks to the casino you pick.</li>
+          <li><b>Explains itself.</b> Every rule becomes readable Lua you can check.</li>
+        </ul>
+      </div>
+      <div class="box no">
+        <h3>What it does not do</h3>
+        <ul>
+          <li><b>Promise profit.</b> Every bet has negative expected value; strategies change the shape of results, not the odds.</li>
+          <li><b>Predict the next roll.</b> Rolls are independent. A streak does not make a win "due".</li>
+          <li><b>Give financial advice.</b> It is a tool, and the decisions are yours.</li>
+          <li><b>Run for you while your PC is off.</b> It is a desktop app, so it has to stay open while it bets.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= install ================= -->
+<section class="alt" id="install">
+  <div class="container">
+    <div class="sec-head rv">
+      <span class="eyebrow">Get WinLabs</span>
+      <h2>Install it in a minute</h2>
+      <p>For Windows 10 and 11 (64-bit). Start with the offline simulator; connect a casino when you are ready.</p>
+    </div>
+    <div class="install-grid rv">
+      <div class="plan hot">
+        <h3>Installer</h3>
+        <p>The easiest way, with updates built in.</p>
+        <ul>
+          <li>Run <code>WinLabs-win-Setup.exe</code> from the release</li>
+          <li>Installs for your user, no administrator rights</li>
+          <li>Update from inside the app</li>
+          <li>Settings and scripts survive updates</li>
+        </ul>
+        <a class="btn btn-primary" href="#install" data-download>Get the installer</a>
+      </div>
+      <div class="plan">
+        <h3>Portable zip</h3>
+        <p>Unpack anywhere and run.</p>
+        <ul>
+          <li>No installation step</li>
+          <li>Same app, same features</li>
+          <li>Does not update itself</li>
+        </ul>
+        <a class="btn btn-ghost" href="#install" data-download>Get the zip</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= faq ================= -->
+<section id="faq">
+  <div class="container">
+    <div class="sec-head rv">
+      <span class="eyebrow">FAQ</span>
+      <h2>Frequently asked questions</h2>
+      <p>Everything you need to know before getting started.</p>
+    </div>
+    <div class="faq rv">
+      <details open>
+        <summary>What is WinLabs?</summary>
+        <div class="ans"><p>WinLabs is a Windows desktop app for designing, testing and running dice betting strategies. You describe a strategy with simple rules or write it in Lua, try it in an offline simulator, and, if you choose, run it on DuckDice, WolfBet, SpinBazz or Stake with safety limits.</p></div>
+      </details>
+      <details>
+        <summary>Do I need to know how to code?</summary>
+        <div class="ans"><p>No. The Strategy Builder turns rules such as "after 3 losses in a row, raise the bet by 50%" into a working script. If you do like code, the Lua editor gives you full control, and the builder's output is plain Lua you can read.</p></div>
+      </details>
+      <details>
+        <summary>Which casinos does it work with?</summary>
+        <div class="ans"><p>The offline simulator (Dice, Range Dice and Limbo), DuckDice (Dice and Range Dice), WolfBet (Dice), SpinBazz (Speed Dice, in euros or dollars) and Stake (Dice and Limbo). You connect your own account with an API key or token. SpinBazz support has to switch the API on for your account first. Stake has no published bot API, so WinLabs uses the site's own web API, and a Stake window opens to pass its Cloudflare check. Place a very small test bet before relying on any of them.</p></div>
+      </details>
+      <details>
+        <summary>Can I bet a DuckDice bonus or TLE?</summary>
+        <div class="ans"><p>Yes. With DuckDice selected, pick <i>Bonus</i> or <i>TLE</i> under <i>Bet with</i>, on the Casino page or in System Status. WinLabs finds the coin's active wagering bonus, or your account's active Time Limited Event, and every bet counts towards it. The bets themselves, and the balance shown, use your main balance. If there is none, the run does not start and the log says why. The choice is fixed while a run is going. Place a very small test bet first.</p></div>
+      </details>
+      <details>
+        <summary>Where is my API key stored?</summary>
+        <div class="ans"><p>On your PC only. It is kept in memory while the app runs. If you tick "Remember the key" it is saved encrypted with Windows DPAPI, readable only by your Windows user on that machine, and never written as plain text.</p></div>
+      </details>
+      <details>
+        <summary>Can a strategy guarantee a profit?</summary>
+        <div class="ans"><p>No. Every bet has a built-in house edge of about 1%, so the expected result of any strategy is a small loss. Strategies change how wins and losses are distributed, not the expectation. That is exactly why the simulator and the charts are there: to see the variance before you risk anything.</p></div>
+      </details>
+      <details>
+        <summary>Can I change coin while a strategy is betting?</summary>
+        <div class="ans"><p>Yes. Pick another coin under System Status and the run switches before its next bet, reading that coin's balance from the casino. Bet amounts are not converted: a bet of 1 DOGE becomes a bet of 1 of the new coin, so on a live casino WinLabs asks you to confirm first. Rules can do the same with the <i>Set currency</i> action, and the <i>Currency</i> condition lets a rule react to the coin in use.</p></div>
+      </details>
+      <details>
+        <summary>Does the app have to stay open?</summary>
+        <div class="ans"><p>Yes. WinLabs runs on your computer, not in a cloud, so it has to be running to place bets. Use the stop loss, take profit and bet limits so a run ends on its own.</p></div>
+      </details>
+      <details>
+        <summary>Can I try it without any money?</summary>
+        <div class="ans"><p>Yes. The offline simulator needs no account and no key. It uses the same maths as the real casinos, with fake money, and the <a href="../docs/help.html#the-simulate-window">Simulate window</a> plays thousands of bets in seconds.</p></div>
+      </details>
+      <details>
+        <summary>How do updates work?</summary>
+        <div class="ans"><p>The installer sets WinLabs up for your user and the app can check for new versions and install them on its Updates page. Your settings and scripts live in your user folder, so updates never touch them.</p></div>
+      </details>
+      <details>
+        <summary>Where can I learn more?</summary>
+        <div class="ans"><p>The <a href="../docs/help.html">guide</a> covers both. Its <a href="../docs/help.html#strategy-builder">Strategy Builder part</a> walks through every condition and action with screenshots and seven worked examples, one of them for Range Dice, and its Lua part covers the whole script API, for when you want to write the code yourself.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= final cta ================= -->
+<section class="alt">
+  <div class="container">
+    <div class="final rv">
+      <h2>Ready to test your <span class="grad">next idea</span>?</h2>
+      <p>Start with the simulator. It costs nothing and risks nothing.</p>
+      <div class="cta" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <a class="btn btn-primary btn-lg" href="#install" data-download>Get started</a>
+        <a class="btn btn-ghost btn-lg" href="../docs/help.html">Read the docs</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="url(#lg)"/><path d="M6 21l6-7 5 4 9-11" fill="none" stroke="#031016" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>WinLabs</a>
+        <p>The strategy lab for dice betting: build, test and run, with the numbers in plain view.</p>
+      </div>
+      <div>
+        <h5>Product</h5>
+        <ul>
+          <li><a href="#product">Strategy Builder</a></li>
+          <li><a href="#simulate">Simulate</a></li>
+          <li><a href="#casinos">Casinos</a></li>
+          <li><a href="#tour">Product tour</a></li>
+          <li><a href="#features">Features</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Resources</h5>
+        <ul>
+          <li><a href="../docs/help.html">Guide: Lua and the builder</a></li>
+          <li><a href="../docs/help.html#strategy-builder">Builder guide</a></li>
+          <li><a href="../docs/help.md">Guide (Markdown)</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#install">Install</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Casinos</h5>
+        <ul>
+          <li><a href="#casinos">Offline simulator</a></li>
+          <li><a href="#casinos">DuckDice</a></li>
+          <li><a href="#casinos">WolfBet</a></li>
+          <li><a href="#casinos">SpinBazz</a></li>
+          <li><a href="#casinos">Stake</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <p>© <span id="year">2026</span> WinLabs. All rights reserved. DuckDice, WolfBet, SpinBazz and Stake are trademarks of their owners; WinLabs is not affiliated with them.</p>
+      <p><strong>Please read.</strong> WinLabs is a software tool. It does not offer bets, alerts, tips or financial advice, and it cannot make a game with a house edge profitable. Gambling involves risk of loss, including the loss of everything you stake. Only bet money you can afford to lose, check that online gambling and bots are allowed where you live and under the casino's terms, and seek help if gambling stops being fun. Screenshots show simulated results and are not a record of performance.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
