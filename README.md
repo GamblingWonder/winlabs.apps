@@ -11,8 +11,7 @@
 [Download](https://github.com/GamblingWonder/winlabs.apps/releases/latest) ·
 [Screenshots](#screenshots) ·
 [Quick start](#quick-start) ·
-[User guide](docs/help.md) ·
-[Development](docs/development.md)
+[User guide](docs/help.md)
 
 <img src="docs/images/app-session.png" alt="The WinLabs Session page after a simulated run: profit chart, bet sizes and the latest bets" width="900">
 
